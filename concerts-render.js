@@ -23,7 +23,7 @@
     var titleFlat = c.title.replace(/\n/g, ' ');
     var titleBR = esc(c.title).replace(/\n/g, '<br>');
     var h = '';
-    h += '<div class="concert-item">';
+    h += '<div class="concert-item"' + (c.program && c.program.length ? ' data-program="' + esc(c.program.join('\n')) + '"' : '') + '>';
     h += '<div class="concert-date">' + esc(c.date) + '</div>';
     h += '<div class="concert-info">';
     h += '<a href="' + esc(c.image) + '" data-lightbox="concert-images" data-title="' + esc(c.imageTitle || titleFlat) + '"><img src="' + esc(c.image) + '" alt="' + esc(c.alt || titleFlat) + '" loading="lazy"></a>';

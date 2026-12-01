@@ -456,7 +456,7 @@ document.querySelectorAll('.concert-item .calendar-button, .modal-button.calenda
     const ticketLink = concertItem.querySelector('.ticket-link') || concertItem.querySelector('a[href*="ticket"]');
     
     // プログラム情報（コンサートタイトルに基づいて設定）
-    const programHTML = getDefaultProgram(title);
+    const programHTML = getProgramHTML(concertItem, title);
     
     // モーダルに情報をセット
     const modalTitle = document.getElementById('modal-title');
@@ -555,6 +555,17 @@ document.querySelectorAll('.concert-item .calendar-button, .modal-button.calenda
   }
   
   // デフォルトのプログラム情報を取得する関数
+  // プログラム情報：カードにデータ（data-program）があればそれを使い、なければ従来のタイトル照合にフォールバック
+  function getProgramHTML(concertItem, title) {
+    const data = concertItem.dataset ? concertItem.dataset.program : null;
+    if (data) {
+      return data.split('\n').map(function (line) {
+        return '<p>' + line.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</p>';
+      }).join('\n');
+    }
+    return getDefaultProgram(title);
+  }
+  
   function getDefaultProgram(title) {
     // タイトルによってプログラム内容を変える
     if (title.includes('藤森洸一')) {
