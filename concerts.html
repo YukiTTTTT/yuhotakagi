@@ -838,6 +838,16 @@
     });
   });
 </script>
+<style>
+    /* 公演の並び替え・終了表示（コンサートページ専用の追加分） */
+    .sort-controls { text-align: center; margin: 14px 0 6px; }
+    .sort-label { font-size: 0.9em; color: #666; margin-right: 6px; }
+    .sort-button { background: #fff; color: #50031a; border: 1px solid #50031a; padding: 6px 16px; margin: 0 3px; border-radius: 999px; cursor: pointer; font-size: 0.9em; }
+    .sort-button.active { background: #50031a; color: #fff; }
+    .ended-badge { display: inline-block; background: #777; color: #fff; font-size: 0.75em; letter-spacing: 0.2em; padding: 3px 12px 3px 14px; border-radius: 999px; margin-bottom: 10px; }
+    .concert-item.is-past .concert-info img { filter: grayscale(40%); }
+    .concert-item.is-past .calendar-button { display: none !important; }
+</style>
 </head>
 <body class="concerts-page">
     <!-- スキップリンク（アクセシビリティ向上） -->
@@ -889,6 +899,11 @@
                     <button class="filter-button active" data-filter="upcoming">今後の公演</button>
                     <button class="filter-button" data-filter="past">過去の公演</button>
                     <button class="filter-button" data-filter="all">すべて表示</button>
+                </div>
+                <div class="sort-controls">
+                    <span class="sort-label">並び替え：</span>
+                    <button class="sort-button" data-sort="desc">新しい順</button>
+                    <button class="sort-button" data-sort="asc">古い順</button>
                 </div>
                 
                 <div class="concerts-container">
@@ -1921,5 +1936,43 @@
     <link rel="stylesheet" href="calendar-options.css">
     <script src="concert-modal.js"></script>
     <!-- <script src="calendar-enhancements.js"></script> -->
+<script>
+// 公演の並び替えと終了表示（このページ専用）
+document.addEventListener('DOMContentLoaded', function () {
+  var container = document.querySelector('.concerts-container');
+  if (!container) return;
+  var items = Array.prototype.slice.call(container.querySelectorAll('.concert-item'));
+  function itemDate(item) { return new Date(item.querySelector('.concert-date').textContent.trim()); }
+  var now = new Date();
+  items.forEach(function (item) {
+    if (itemDate(item) < now) {
+      item.classList.add('is-past');
+      var badge = document.createElement('span');
+      badge.className = 'ended-badge';
+      badge.textContent = '終了';
+      var info = item.querySelector('.concert-info');
+      if (info) info.insertBefore(badge, info.firstChild);
+    }
+  });
+  function sortItems(order) {
+    var sorted = items.slice().sort(function (a, b) {
+      return order === 'desc' ? itemDate(b) - itemDate(a) : itemDate(a) - itemDate(b);
+    });
+    sorted.forEach(function (it) { container.appendChild(it); });
+    document.querySelectorAll('.sort-button').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-sort') === order);
+    });
+  }
+  document.querySelectorAll('.sort-button').forEach(function (b) {
+    b.addEventListener('click', function () { sortItems(b.getAttribute('data-sort')); });
+  });
+  document.querySelectorAll('.filter-button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      sortItems(b.getAttribute('data-filter') === 'upcoming' ? 'asc' : 'desc');
+    });
+  });
+  sortItems('asc');
+});
+</script>
 </body>
 </html>
