@@ -437,6 +437,9 @@
 
             <!-- ▼ Next Concert（直近の公演1件のみ・ここから） ▼ -->
             <style>
+              /* ヒーロー写真の切れ方を安定させる：パララックス（fixed）をやめ、写真の上端を固定して下側だけが切れるようにする */
+              .home-page .hero { background-attachment: scroll; background-position: 75% top; }
+              @media screen and (max-width: 1024px) { .home-page .hero { background-position: center top; } }
               .next-concert { max-width: 1000px; margin: 0 auto; padding: 56px 20px 8px; }
               .next-concert-title { text-align: center; color: #50031a; font-size: 1.9rem; letter-spacing: .12em; margin: 0 0 6px; font-weight: 700; }
               .next-concert-title span { display: block; font-size: .85rem; letter-spacing: .3em; color: #8a6d77; margin-top: 6px; font-weight: 400; }
@@ -669,7 +672,7 @@
                 <a href="contact.html">お問い合わせ</a>
             </div>
             <div class="footer-copyright">
-                <p>&copy; 2025 Yuho Takagi. All Rights Reserved.</p>
+                <p>&copy; 2026 Yuho Takagi. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
