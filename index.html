@@ -439,7 +439,9 @@
             <style>
               /* ヒーロー写真の切れ方を安定させる：パララックス（fixed）をやめ、写真の上端を固定して下側だけが切れるようにする */
               .home-page .hero { background-attachment: scroll; background-position: 75% top; }
-              @media screen and (max-width: 1024px) { .home-page .hero { background-position: center top; } }
+              /* 縦長写真への切り替えは「画面が縦向き」のときだけにする（横長の小さい画面で顔のアップにならないように） */
+              @media screen and (max-width: 1024px) and (orientation: portrait) { .home-page .hero { background-image: url('images/background4-mobile.png'); background-position: center top; } }
+              @media screen and (max-width: 1024px) and (orientation: landscape) { .home-page .hero { background-image: url('images/background2.png'); background-position: 75% top; } }
               .next-concert { max-width: 1000px; margin: 0 auto; padding: 56px 20px 8px; }
               .next-concert-title { text-align: center; color: #50031a; font-size: 1.9rem; letter-spacing: .12em; margin: 0 0 6px; font-weight: 700; }
               .next-concert-title span { display: block; font-size: .85rem; letter-spacing: .3em; color: #8a6d77; margin-top: 6px; font-weight: 400; }
