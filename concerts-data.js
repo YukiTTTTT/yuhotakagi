@@ -40,21 +40,21 @@ const CONCERTS = [
   },
   {
     date: "2025/6/14",
-    title: "サントリーホール チェンバーミュージック・ガーデン\nEENJOY!室内楽アカデミー・フェロー演奏会 Ⅰ",
+    title: "サントリーホール チェンバーミュージック・ガーデン\nENJOY!室内楽アカデミー・フェロー演奏会 Ⅰ",
     datetime: "2025/6/14(土) 11:00開演",
     venue: "サントリーホール ブルーローズ",
     lines: ["指定席：1,500円 サイドビュー席：1,000円"],
     link: { url: "https://www.suntory.co.jp/suntoryhall/schedule/detail/20250614_S_1.html", text: "公式サイト" },
-    image: "images/cmg_concert.jpg", imageTitle: "EENJOY!室内楽アカデミー・フェロー演奏会 Ⅰ", alt: "室内楽コンサート画像"
+    image: "images/cmg_concert.jpg", imageTitle: "ENJOY!室内楽アカデミー・フェロー演奏会 Ⅰ", alt: "室内楽コンサート画像"
   },
   {
     date: "2025/6/21",
-    title: "サントリーホール チェンバーミュージック・ガーデン\nEENJOY!室内楽アカデミー・フェロー演奏会 Ⅱ",
+    title: "サントリーホール チェンバーミュージック・ガーデン\nENJOY!室内楽アカデミー・フェロー演奏会 Ⅱ",
     datetime: "2025/6/21(土) 11:00開演",
     venue: "サントリーホール ブルーローズ",
     lines: ["指定席：1,500円 サイドビュー席：1,000円"],
     link: { url: "https://www.suntory.co.jp/suntoryhall/schedule/detail/20250621_S_1.html", text: "公式サイト" },
-    image: "images/cmg_concert.jpg", imageTitle: "EENJOY!室内楽アカデミー・フェロー演奏会 Ⅱ", alt: "室内楽コンサート画像"
+    image: "images/cmg_concert.jpg", imageTitle: "ENJOY!室内楽アカデミー・フェロー演奏会 Ⅱ", alt: "室内楽コンサート画像"
   },
   {
     date: "2025/6/29",
@@ -157,16 +157,16 @@ const CONCERTS = [
   },
   {
     date: "2026/6/6",
-    title: "＜サントリーホール開館40周年記念＞\nサントリーホール チェンバーミュージック・ガーデン2026\nEENJOY! 室内楽アカデミー・フェロー演奏会 Ⅰ",
+    title: "＜サントリーホール開館40周年記念＞\nサントリーホール チェンバーミュージック・ガーデン2026\nENJOY! 室内楽アカデミー・フェロー演奏会 Ⅰ",
     datetime: "2026/6/6(土) 11:00開演",
     venue: "サントリーホール",
     lines: ["料金：指定：2,000円 サイドビュー：1,500円 ペア：3,000 円(指定×2枚)"],
     link: { url: "https://www.suntory.co.jp/suntoryhall/articles/detail/136050.html", text: "公式サイト" },
-    image: "images/cmg2026_concert.jpg", imageTitle: "EENJOY! 室内楽アカデミー・フェロー演奏会", alt: "ENJOY! 室内楽アカデミー・フェロー演奏会画像"
+    image: "images/cmg2026_concert.jpg", imageTitle: "ENJOY! 室内楽アカデミー・フェロー演奏会", alt: "ENJOY! 室内楽アカデミー・フェロー演奏会画像"
   },
   {
     date: "2026/6/13",
-    title: "＜サントリーホール開館40周年記念＞\nサントリーホール チェンバーミュージック・ガーデン2026\nEENJOY! 室内楽アカデミー・フェロー演奏会 Ⅱ",
+    title: "＜サントリーホール開館40周年記念＞\nサントリーホール チェンバーミュージック・ガーデン2026\nENJOY! 室内楽アカデミー・フェロー演奏会 Ⅱ",
     datetime: "2026/6/13(土) 11:00開演",
     venue: "サントリーホール",
     lines: ["料金：指定：2,000円 サイドビュー：1,500円 ペア：3,000 円(指定×2枚)"],
