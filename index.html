@@ -452,6 +452,10 @@
               .next-concert-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 26px 0 8px; }
               .next-concert-links .kanaphil-btn { background-color: #a8842c; }
               .next-concert-links .kanaphil-btn:hover { background-color: #8f6f22; }
+              /* メニューカードを2列×2行にして、4枚目の横の空白をなくす */
+              @media (min-width: 769px) {
+                  .home-sections .section-container { grid-template-columns: repeat(2, 1fr); max-width: 880px; }
+              }
             </style>
             <section class="next-concert">
                 <h2 class="next-concert-title">Next Concert<span>次の公演</span></h2>
