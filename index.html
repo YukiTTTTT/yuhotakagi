@@ -434,6 +434,41 @@
                 </div>
             </div>
             
+
+            <!-- ▼ Next Concert（直近の公演1件のみ・ここから） ▼ -->
+            <style>
+              .next-concert { max-width: 1000px; margin: 0 auto; padding: 56px 20px 8px; }
+              .next-concert-title { text-align: center; color: #50031a; font-size: 1.9rem; letter-spacing: .12em; margin: 0 0 6px; font-weight: 700; }
+              .next-concert-title span { display: block; font-size: .85rem; letter-spacing: .3em; color: #8a6d77; margin-top: 6px; font-weight: 400; }
+              .next-concert .concert-item { cursor: pointer; text-align: left; }
+              .next-detail-btn { display: inline-block; margin-top: 10px; cursor: pointer; }
+              .next-concert-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 26px 0 8px; }
+              .next-concert-links .kanaphil-btn { background-color: #a8842c; }
+              .next-concert-links .kanaphil-btn:hover { background-color: #8f6f22; }
+            </style>
+            <section class="next-concert">
+                <h2 class="next-concert-title">Next Concert<span>次の公演</span></h2>
+                <div class="concert-item">
+                    <div class="concert-date">2026/12/12</div>
+                    <div class="concert-info">
+                        <a href="images/cllasica2026_concert.jpg" data-lightbox="concert-images" data-title="オルケストラ・クラシカ">
+                            <img src="images/cllasica2026_concert.jpg" alt="オルケストラ・クラシカ">
+                        </a>
+                        <h3>オルケストラ・クラシカ<br>第17回定期演奏会</h3>
+                        <p>日時：2026/12/12(土) 14:00開演</p>
+                        <p>会場：第一生命ホール</p>
+                        <p>料金：全席自由 2,000円</p>
+                        <p>詳細：<a href="https://orchestra-classica.com/%e7%ac%ac17%e5%9b%9e%e5%ae%9a%e6%9c%9f%e6%bc%94%e5%a5%8f%e4%bc%9a.html" target="_blank" rel="noopener noreferrer">公式サイト</a></p>
+                        <span class="section-button next-detail-btn">詳しく見る</span>
+                    </div>
+                </div>
+                <div class="next-concert-links">
+                    <a href="concerts.html" class="section-button">コンサート情報一覧へ</a>
+                    <a href="https://www.kanaphil.or.jp/concert/" target="_blank" rel="noopener noreferrer" class="section-button kanaphil-btn">神奈川フィルの公演予定</a>
+                </div>
+            </section>
+            <!-- ▲ Next Concert（ここまで） ▲ -->
+
             <!-- 改善したホームセクション -->
             <section class="home-sections">
                 <div class="section-container">
@@ -643,5 +678,23 @@
 <!-- デザイン改善用のスクリプト -->
 <script src="scroll-animations.js"></script>
 <script src="button-hover-effects.js"></script>
+
+<!-- Next Concert の詳細モーダル用（コンサートページと同じ読み込み構成） -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css" rel="stylesheet">
+<link rel="stylesheet" href="concert-modal.css">
+<link rel="stylesheet" href="calendar-options.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
+<script>
+    lightbox.option({
+        'resizeDuration': 200,
+        'wrapAround': true,
+        'fadeDuration': 300,
+        'imageFadeDuration': 300,
+        'albumLabel': '%1 / %2'
+    });
+</script>
+<script src="concert-modal.js"></script>
+<script src="modal-enhancements.js"></script>
 </body>
 </html>
