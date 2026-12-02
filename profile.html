@@ -378,18 +378,23 @@
     }
 
     .profile-gallery {
-      overflow: hidden;
+      position: relative;
       margin-top: 44px;
+    }
+
+    .gallery-viewport {
+      overflow: hidden;
+      cursor: grab;
+    }
+
+    .gallery-viewport.dragging {
+      cursor: grabbing;
     }
 
     .gallery-track {
       display: flex;
       width: max-content;
-      animation: gallery-scroll 70s linear infinite;
-    }
-
-    .profile-gallery:hover .gallery-track {
-      animation-play-state: paused;
+      will-change: transform;
     }
 
     .gallery-track img {
@@ -397,11 +402,29 @@
       width: auto;
       margin-right: 14px;
       border-radius: 6px;
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
-    @keyframes gallery-scroll {
-      to { transform: translateX(-50%); }
+    .gallery-nav {
+      position: absolute;
+      top: 110px;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid #eae3d9;
+      background: rgba(255, 255, 255, .85);
+      backdrop-filter: blur(6px);
+      color: #50031a;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 3;
     }
+
+    .gallery-nav.prev { left: 10px; }
+    .gallery-nav.next { right: 10px; }
 
     .gallery-credit {
       text-align: center;
@@ -411,13 +434,43 @@
       letter-spacing: .05em;
     }
 
-    @media screen and (max-width: 768px) {
-      .gallery-track img { height: 170px; }
+    .gallery-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 4, 10, .9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .gallery-track { animation: none; }
-      .profile-gallery { overflow-x: auto; }
+    .gallery-lightbox.open { display: flex; }
+
+    .gallery-lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: 4px;
+    }
+
+    .gallery-lightbox button {
+      position: absolute;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 34px;
+      cursor: pointer;
+      padding: 12px;
+      line-height: 1;
+    }
+
+    .gallery-lightbox .lb-close { top: 8px; right: 14px; }
+    .gallery-lightbox .lb-prev { left: 8px; top: 50%; transform: translateY(-50%); }
+    .gallery-lightbox .lb-next { right: 8px; top: 50%; transform: translateY(-50%); }
+
+    @media screen and (max-width: 768px) {
+      .gallery-track img { height: 170px; }
+      .gallery-nav { top: 75px; width: 34px; height: 34px; font-size: 17px; }
+    }
     }
 
     .achievements {
@@ -610,29 +663,39 @@
                     <p>A Fellow of the 8th term of the Suntory Hall Chamber Music Academy, Takagi is active in chamber music as a member of Quartet Sturm and Trio Andantino, and has also toured with Ishida-gumi. He currently serves as Associate Principal Cellist of the Kanagawa Philharmonic Orchestra.</p>
                 </div>
                 <div class="profile-gallery" aria-label="演奏写真ギャラリー">
-                    <div class="gallery-track">
-                    <img src="images/gallery-01.jpg" alt="チェロを演奏する髙木優帆（BMW BELIEVES）" loading="lazy">
-                    <img src="images/gallery-02.jpg" alt="カルテット・シュトゥルム" loading="lazy">
-                    <img src="images/gallery-03.jpg" alt="チェロを演奏する髙木優帆" loading="lazy">
-                    <img src="images/gallery-04.jpg" alt="トリオ・アンダンティーノ（豊田市コンサートホール）" loading="lazy">
-                    <img src="images/gallery-05.jpg" alt="カルテット・シュトゥルムとBMW X5" loading="lazy">
-                    <img src="images/gallery-06.jpg" alt="神奈川フィルハーモニー管弦楽団 チェロセクション" loading="lazy">
-                    <img src="images/gallery-07.jpg" alt="カルテット・シュトゥルム（サントリーホール）" loading="lazy">
-                    <img src="images/gallery-08.jpg" alt="髙木凜々子さんらとの公演にて" loading="lazy">
-                    <img src="images/gallery-09.jpg" alt="カルテット・シュトゥルム（BMW BELIEVES）" loading="lazy">
-                    <img src="images/gallery-10.jpg" alt="トリオ・アンダンティーノ" loading="lazy">
-                    <img src="images/gallery-01.jpg" alt="チェロを演奏する髙木優帆（BMW BELIEVES）" loading="lazy">
-                    <img src="images/gallery-02.jpg" alt="カルテット・シュトゥルム" loading="lazy">
-                    <img src="images/gallery-03.jpg" alt="チェロを演奏する髙木優帆" loading="lazy">
-                    <img src="images/gallery-04.jpg" alt="トリオ・アンダンティーノ（豊田市コンサートホール）" loading="lazy">
-                    <img src="images/gallery-05.jpg" alt="カルテット・シュトゥルムとBMW X5" loading="lazy">
-                    <img src="images/gallery-06.jpg" alt="神奈川フィルハーモニー管弦楽団 チェロセクション" loading="lazy">
-                    <img src="images/gallery-07.jpg" alt="カルテット・シュトゥルム（サントリーホール）" loading="lazy">
-                    <img src="images/gallery-08.jpg" alt="髙木凜々子さんらとの公演にて" loading="lazy">
-                    <img src="images/gallery-09.jpg" alt="カルテット・シュトゥルム（BMW BELIEVES）" loading="lazy">
-                    <img src="images/gallery-10.jpg" alt="トリオ・アンダンティーノ" loading="lazy">
+                    <div class="gallery-viewport" id="gallery-viewport">
+                        <div class="gallery-track" id="gallery-track">
+                        <img src="images/gallery-01.jpg" alt="チェロを演奏する髙木優帆（BMW BELIEVES）" loading="lazy">
+                        <img src="images/gallery-02.jpg" alt="カルテット・シュトゥルム" loading="lazy">
+                        <img src="images/gallery-03.jpg" alt="チェロを演奏する髙木優帆" loading="lazy">
+                        <img src="images/gallery-04.jpg" alt="トリオ・アンダンティーノ（豊田市コンサートホール）" loading="lazy">
+                        <img src="images/gallery-05.jpg" alt="カルテット・シュトゥルムとBMW X5" loading="lazy">
+                        <img src="images/gallery-06.jpg" alt="神奈川フィルハーモニー管弦楽団 チェロセクション" loading="lazy">
+                        <img src="images/gallery-07.jpg" alt="カルテット・シュトゥルム（サントリーホール）" loading="lazy">
+                        <img src="images/gallery-08.jpg" alt="髙木凜々子さんらとの公演にて" loading="lazy">
+                        <img src="images/gallery-09.jpg" alt="カルテット・シュトゥルム（BMW BELIEVES）" loading="lazy">
+                        <img src="images/gallery-10.jpg" alt="トリオ・アンダンティーノ" loading="lazy">
+                        <img src="images/gallery-01.jpg" alt="チェロを演奏する髙木優帆（BMW BELIEVES）" loading="lazy">
+                        <img src="images/gallery-02.jpg" alt="カルテット・シュトゥルム" loading="lazy">
+                        <img src="images/gallery-03.jpg" alt="チェロを演奏する髙木優帆" loading="lazy">
+                        <img src="images/gallery-04.jpg" alt="トリオ・アンダンティーノ（豊田市コンサートホール）" loading="lazy">
+                        <img src="images/gallery-05.jpg" alt="カルテット・シュトゥルムとBMW X5" loading="lazy">
+                        <img src="images/gallery-06.jpg" alt="神奈川フィルハーモニー管弦楽団 チェロセクション" loading="lazy">
+                        <img src="images/gallery-07.jpg" alt="カルテット・シュトゥルム（サントリーホール）" loading="lazy">
+                        <img src="images/gallery-08.jpg" alt="髙木凜々子さんらとの公演にて" loading="lazy">
+                        <img src="images/gallery-09.jpg" alt="カルテット・シュトゥルム（BMW BELIEVES）" loading="lazy">
+                        <img src="images/gallery-10.jpg" alt="トリオ・アンダンティーノ" loading="lazy">
+                        </div>
                     </div>
-                    <p class="gallery-credit">Photo: SUNTORY HALL（Koji Iida、N.Ikegami）、BMW Japan ほか</p>
+                    <button class="gallery-nav prev" id="gallery-prev" aria-label="前の写真">‹</button>
+                    <button class="gallery-nav next" id="gallery-next" aria-label="次の写真">›</button>
+                    <p class="gallery-credit">Photo: SUNTORY HALL（Koji Iida、N.Ikegami）、BMW Japan ほか／写真をクリックすると拡大します</p>
+                </div>
+                <div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-label="写真の拡大表示">
+                    <img id="gallery-lightbox-img" src="" alt="">
+                    <button class="lb-close" id="lb-close" aria-label="閉じる">×</button>
+                    <button class="lb-prev" id="lb-prev" aria-label="前の写真">‹</button>
+                    <button class="lb-next" id="lb-next" aria-label="次の写真">›</button>
                 </div>
                 <div class="profile-links">
                     <a href="concerts.html" class="section-button">コンサート情報</a>
@@ -665,5 +728,85 @@
     <!-- デザイン改善用のスクリプト -->
     <script src="scroll-animations.js"></script>
     <script src="button-hover-effects.js"></script>
+
+    <script>
+    (function () {
+      var viewport = document.getElementById('gallery-viewport');
+      var track = document.getElementById('gallery-track');
+      if (!viewport || !track) return;
+      var imgs = Array.prototype.slice.call(track.querySelectorAll('img'));
+      var half = imgs.length / 2;
+      var offset = 0, tween = null, last = null;
+      var SPEED = 26; // px/秒
+
+      function halfWidth() { return track.scrollWidth / 2; }
+      function wrap() {
+        var hw = halfWidth();
+        if (hw > 0) { offset = ((offset % hw) + hw) % hw; }
+      }
+      function apply() { track.style.transform = 'translateX(' + (-offset) + 'px)'; }
+
+      function frame(ts) {
+        if (last === null) last = ts;
+        var dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+        if (tween) {
+          tween.t += dt / 0.45;
+          if (tween.t >= 1) { offset = tween.to; tween = null; }
+          else { var k = 1 - Math.pow(1 - tween.t, 3); offset = tween.from + (tween.to - tween.from) * k; }
+          wrap(); apply();
+        } else if (!dragging) {
+          offset += SPEED * dt; wrap(); apply();
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+
+      function nudge(dir) {
+        var w = imgs[0].getBoundingClientRect().width + 14;
+        tween = { from: offset, to: offset + dir * w, t: 0 };
+      }
+      document.getElementById('gallery-prev').addEventListener('click', function () { nudge(-1); });
+      document.getElementById('gallery-next').addEventListener('click', function () { nudge(1); });
+
+      // ドラッグ／スワイプ
+      var dragging = false, startX = 0, startOffset = 0, moved = 0;
+      viewport.addEventListener('pointerdown', function (e) {
+        dragging = true; moved = 0; startX = e.clientX; startOffset = offset; tween = null;
+        viewport.classList.add('dragging');
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        var dx = e.clientX - startX; moved = Math.max(moved, Math.abs(dx));
+        offset = startOffset - dx; wrap(); apply();
+      });
+      window.addEventListener('pointerup', function () {
+        dragging = false; viewport.classList.remove('dragging');
+      });
+
+      // クリックで拡大（ドラッグ時は開かない）
+      var lb = document.getElementById('gallery-lightbox');
+      var lbImg = document.getElementById('gallery-lightbox-img');
+      var current = 0;
+      function openLB(i) {
+        current = ((i % half) + half) % half;
+        lbImg.src = imgs[current].src; lbImg.alt = imgs[current].alt;
+        lb.classList.add('open');
+      }
+      function stepLB(d) { openLB(current + d); }
+      imgs.forEach(function (img, i) {
+        img.addEventListener('click', function () { if (moved <= 6) openLB(i); });
+      });
+      document.getElementById('lb-close').addEventListener('click', function () { lb.classList.remove('open'); });
+      document.getElementById('lb-prev').addEventListener('click', function () { stepLB(-1); });
+      document.getElementById('lb-next').addEventListener('click', function () { stepLB(1); });
+      lb.addEventListener('click', function (e) { if (e.target === lb) lb.classList.remove('open'); });
+      document.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') lb.classList.remove('open');
+        if (e.key === 'ArrowLeft') stepLB(-1);
+        if (e.key === 'ArrowRight') stepLB(1);
+      });
+    })();
+    </script>
 </body>
 </html>
