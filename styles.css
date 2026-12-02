@@ -2276,3 +2276,15 @@ footer p { letter-spacing: .1em; }
     margin-left: 0;
   }
 }
+
+
+/* Hamburger visibility: 白背景でも見えるように（線をワイン色にし、縁と影を付ける） */
+.hamburger-menu {
+  background: rgba(255, 255, 255, .92);
+  border: 1px solid rgba(80, 3, 26, .3);
+  box-shadow: 0 2px 10px rgba(24, 3, 12, .25);
+}
+
+.hamburger-menu span {
+  background-color: #50031a;
+}
