@@ -437,6 +437,8 @@
     .gallery-lightbox {
       position: fixed;
       inset: 0;
+      height: 100vh;
+      height: 100dvh;
       background: rgba(20, 4, 10, .9);
       display: none;
       align-items: center;
@@ -785,6 +787,7 @@
 
       // クリックで拡大（ドラッグ時は開かない）
       var lb = document.getElementById('gallery-lightbox');
+      document.body.appendChild(lb); // 親要素の transform の影響で fixed が崩れるのを防ぐ
       var lbImg = document.getElementById('gallery-lightbox-img');
       var current = 0;
       function openLB(i) {
