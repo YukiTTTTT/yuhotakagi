@@ -44,5 +44,38 @@
     h += '</div></div></div>';
     return h;
   }
+
+  // 構造化データ（MusicEvent）を今後の公演分だけ自動生成して head に挿入
+  function addEventSchema() {
+    var now = new Date(); now.setHours(0, 0, 0, 0);
+    var events = [];
+    CONCERTS.forEach(function (c) {
+      var dm = (c.datetime || c.date || "").match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);
+      if (!dm) return;
+      var start = new Date(+dm[1], +dm[2] - 1, +dm[3]);
+      if (start < now) return;
+      var tm = (c.datetime || "").match(/(\d{1,2}):(\d{2})開演/);
+      var hh = tm ? ("0" + tm[1]).slice(-2) : "13";
+      var mm = tm ? tm[2] : "00";
+      var ev = {
+        "@type": "MusicEvent",
+        "name": (c.title || "").replace(/\n/g, " "),
+        "startDate": dm[1] + "-" + ("0" + dm[2]).slice(-2) + "-" + ("0" + dm[3]).slice(-2) + "T" + hh + ":" + mm + ":00+09:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "url": PAGE_URL,
+        "performer": { "@type": "Person", "name": "髙木優帆", "alternateName": "高木優帆" }
+      };
+      if (c.venue) { ev.location = { "@type": "Place", "name": c.venue }; }
+      if (c.image) { ev.image = new URL(c.image, PAGE_URL).href; }
+      events.push(ev);
+    });
+    if (!events.length) return;
+    var el = document.createElement("script");
+    el.type = "application/ld+json";
+    el.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": events });
+    document.head.appendChild(el);
+  }
   container.innerHTML = CONCERTS.map(itemHTML).join("");
+  addEventSchema();
 })();
