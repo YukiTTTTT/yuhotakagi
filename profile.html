@@ -377,6 +377,49 @@
       margin-top: 36px;
     }
 
+    .profile-gallery {
+      overflow: hidden;
+      margin-top: 44px;
+    }
+
+    .gallery-track {
+      display: flex;
+      width: max-content;
+      animation: gallery-scroll 70s linear infinite;
+    }
+
+    .profile-gallery:hover .gallery-track {
+      animation-play-state: paused;
+    }
+
+    .gallery-track img {
+      height: 240px;
+      width: auto;
+      margin-right: 14px;
+      border-radius: 6px;
+    }
+
+    @keyframes gallery-scroll {
+      to { transform: translateX(-50%); }
+    }
+
+    .gallery-credit {
+      text-align: center;
+      font-size: .78em;
+      color: #8a8378;
+      margin-top: 10px;
+      letter-spacing: .05em;
+    }
+
+    @media screen and (max-width: 768px) {
+      .gallery-track img { height: 170px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gallery-track { animation: none; }
+      .profile-gallery { overflow-x: auto; }
+    }
+
     .achievements {
       margin-top: 40px;
       padding-top: 20px;
@@ -565,6 +608,31 @@
                     <p>Born in Aichi, Japan, cellist Yuho Takagi began playing the cello at the age of twelve. He has won top prizes at the Salzburg=Mozart International Chamber Music Competition and the Bechstein Chamber Music Competition.</p>
                     <p>Takagi's concerto appearances as a soloist include the cello concertos of Dvořák, Schumann and Tchaikovsky. He has participated in masterclasses given by Antonio Meneses, Stephan Koncz and Dai Miyata, and studied under the late Chiyako Yamada, Shohei Uwamori and Fumiaki Kono. He is a graduate of Tokyo University of the Arts.</p>
                     <p>A Fellow of the 8th term of the Suntory Hall Chamber Music Academy, Takagi is active in chamber music as a member of Quartet Sturm and Trio Andantino, and has also toured with Ishida-gumi. He currently serves as Associate Principal Cellist of the Kanagawa Philharmonic Orchestra.</p>
+                </div>
+                <div class="profile-gallery" aria-label="演奏写真ギャラリー">
+                    <div class="gallery-track">
+                    <img src="images/gallery-01.jpg" alt="チェロを演奏する髙木優帆（BMW BELIEVES）" loading="lazy">
+                    <img src="images/gallery-02.jpg" alt="カルテット・シュトゥルム" loading="lazy">
+                    <img src="images/gallery-03.jpg" alt="チェロを演奏する髙木優帆" loading="lazy">
+                    <img src="images/gallery-04.jpg" alt="トリオ・アンダンティーノ（豊田市コンサートホール）" loading="lazy">
+                    <img src="images/gallery-05.jpg" alt="カルテット・シュトゥルムとBMW X5" loading="lazy">
+                    <img src="images/gallery-06.jpg" alt="神奈川フィルハーモニー管弦楽団 チェロセクション" loading="lazy">
+                    <img src="images/gallery-07.jpg" alt="カルテット・シュトゥルム（サントリーホール）" loading="lazy">
+                    <img src="images/gallery-08.jpg" alt="髙木凜々子さんらとの公演にて" loading="lazy">
+                    <img src="images/gallery-09.jpg" alt="カルテット・シュトゥルム（BMW BELIEVES）" loading="lazy">
+                    <img src="images/gallery-10.jpg" alt="トリオ・アンダンティーノ" loading="lazy">
+                    <img src="images/gallery-01.jpg" alt="チェロを演奏する髙木優帆（BMW BELIEVES）" loading="lazy">
+                    <img src="images/gallery-02.jpg" alt="カルテット・シュトゥルム" loading="lazy">
+                    <img src="images/gallery-03.jpg" alt="チェロを演奏する髙木優帆" loading="lazy">
+                    <img src="images/gallery-04.jpg" alt="トリオ・アンダンティーノ（豊田市コンサートホール）" loading="lazy">
+                    <img src="images/gallery-05.jpg" alt="カルテット・シュトゥルムとBMW X5" loading="lazy">
+                    <img src="images/gallery-06.jpg" alt="神奈川フィルハーモニー管弦楽団 チェロセクション" loading="lazy">
+                    <img src="images/gallery-07.jpg" alt="カルテット・シュトゥルム（サントリーホール）" loading="lazy">
+                    <img src="images/gallery-08.jpg" alt="髙木凜々子さんらとの公演にて" loading="lazy">
+                    <img src="images/gallery-09.jpg" alt="カルテット・シュトゥルム（BMW BELIEVES）" loading="lazy">
+                    <img src="images/gallery-10.jpg" alt="トリオ・アンダンティーノ" loading="lazy">
+                    </div>
+                    <p class="gallery-credit">Photo: SUNTORY HALL（Koji Iida、N.Ikegami）、BMW Japan ほか</p>
                 </div>
                 <div class="profile-links">
                     <a href="concerts.html" class="section-button">コンサート情報</a>
