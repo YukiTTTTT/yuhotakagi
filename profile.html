@@ -369,6 +369,31 @@
       font-size: 1.02em;
     }
 
+    .profile-copy-area {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 26px;
+    }
+
+    .copy-bio-btn {
+      background: #fff;
+      color: #50031a;
+      border: 1px solid #50031a;
+      padding: 9px 20px;
+      border-radius: 2px;
+      letter-spacing: .1em;
+      font-size: .88em;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .copy-bio-btn:hover { background: #50031a; color: #fff; }
+
+    .copy-done { font-size: .85em; color: #2e7d4f; visibility: hidden; }
+
     .profile-links {
       display: flex;
       justify-content: center;
@@ -672,6 +697,11 @@
                     <p>Takagi's concerto appearances as a soloist include the cello concertos of Dvořák, Schumann and Tchaikovsky. He has participated in masterclasses given by Antonio Meneses, Stephan Koncz and Dai Miyata, and studied under the late Chiyako Yamada, Shohei Uwamori and Fumiaki Kono. He is a graduate of Tokyo University of the Arts.</p>
                     <p>A Fellow of the 8th term of the Suntory Hall Chamber Music Academy, Takagi is active in chamber music as a member of Quartet Sturm and Trio Andantino, and has also toured with Ishida-gumi. He currently serves as Associate Principal Cellist of the Kanagawa Philharmonic Orchestra.</p>
                 </div>
+                <div class="profile-copy-area">
+                    <button type="button" class="copy-bio-btn" id="copy-bio-jp">プロフィールをコピー</button>
+                    <button type="button" class="copy-bio-btn" id="copy-bio-en">英語プロフィールをコピー</button>
+                    <span class="copy-done" id="copy-done">コピーしました</span>
+                </div>
                 <div class="profile-gallery" aria-label="演奏写真ギャラリー">
                     <div class="gallery-viewport" id="gallery-viewport">
                         <div class="gallery-track" id="gallery-track">
@@ -815,6 +845,37 @@
         if (e.key === 'ArrowLeft') stepLB(-1);
         if (e.key === 'ArrowRight') stepLB(1);
       });
+    })();
+    </script>
+
+    <script>
+    (function () {
+      function bioText(selector) {
+        var ps = document.querySelectorAll(selector);
+        var parts = [];
+        ps.forEach(function (p) { parts.push(p.textContent.trim()); });
+        return parts.join('\n\n');
+      }
+      function done() {
+        var m = document.getElementById('copy-done');
+        if (!m) return;
+        m.style.visibility = 'visible';
+        setTimeout(function () { m.style.visibility = 'hidden'; }, 2200);
+      }
+      function copyText(t) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(t).then(done, done);
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = t; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta); done();
+        }
+      }
+      var jp = document.getElementById('copy-bio-jp');
+      var en = document.getElementById('copy-bio-en');
+      if (jp) jp.addEventListener('click', function () { copyText(bioText('.profile-bio:not(.profile-bio-en) p')); });
+      if (en) en.addEventListener('click', function () { copyText(bioText('.profile-bio-en p')); });
     })();
     </script>
 </body>
