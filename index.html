@@ -490,197 +490,83 @@
                 <h2 class="next-concert-title">Next Concert<span>次の公演</span></h2>
                 <div id="next-concert-slot"></div>
                 <p id="next-concert-empty" style="display: none; text-align: center; color: #666; padding: 12px 0 4px;">次回の公演は決まり次第、こちらでお知らせします。</p>
-                <div class="next-concert-links">
-                    <a href="concerts.html" class="section-button">コンサート情報一覧へ</a>
-                    <a href="https://www.kanaphil.or.jp/concert/" target="_blank" rel="noopener noreferrer" class="section-button kanaphil-btn">神奈川フィルの公演予定</a>
-                </div>
             </section>
             <!-- ▲ Next Concert（ここまで） ▲ -->
 
-            <!-- 改善したホームセクション -->
-            <section class="home-sections">
-                <div class="section-container">
-                    <!-- PROFILE Section -->
-                    <div class="home-section">
-                        <div class="section-image">
-                            <svg class="section-icon" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-                                <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
-                                fill="#000000" stroke="none">
-                                    <path d="M897 5109 c-103 -24 -206 -111 -254 -214 l-28 -60 0 -565 0 -565 28
-                                    -61 c55 -119 177 -207 304 -220 57 -6 63 -5 87 19 l26 26 0 801 0 801 -25 24
-                                    c-26 27 -66 31 -138 14z m13 -839 c0 -607 -2 -680 -15 -680 -27 0 -110 92
-                                    -123 136 -17 59 -17 1029 0 1088 13 44 96 136 123 136 13 0 15 -73 15 -680z"/>
-                                    <path d="M2100 4664 c-198 -39 -352 -173 -416 -364 -13 -39 -19 -84 -19 -155
-                                    0 -153 47 -268 152 -371 106 -104 216 -149 368 -149 152 0 267 47 370 150 103
-                                    103 150 218 150 370 0 152 -47 266 -151 370 -96 97 -205 144 -344 150 -47 2
-                                    -96 1 -110 -1z m237 -179 c77 -35 154 -112 190 -189 24 -52 28 -74 28 -151 0
-                                    -78 -4 -98 -28 -150 -37 -79 -114 -156 -191 -192 -52 -24 -74 -28 -151 -28
-                                    -78 0 -98 4 -150 28 -79 37 -156 114 -192 191 -24 52 -28 74 -28 151 0 78 4
-                                    98 28 150 48 103 149 188 254 215 65 16 176 5 240 -25z"/>
-                                    <path d="M3489 4651 l-24 -19 -5 -769 -5 -768 -25 -43 c-16 -28 -58 -69 -123
-                                    -119 -114 -88 -173 -156 -227 -268 -53 -109 -70 -202 -70 -377 1 -164 4 -171
-                                    75 -192 69 -21 74 -33 75 -167 0 -109 -2 -120 -28 -170 -36 -69 -88 -106 -170
-                                    -120 -105 -19 -104 -17 -99 -254 4 -209 12 -254 61 -377 78 -193 250 -364 447
-                                    -445 64 -27 100 -37 217 -59 l22 -4 0 -226 0 -225 25 -24 c31 -32 69 -32 100
-                                    0 l25 24 0 225 0 226 23 4 c116 22 152 32 216 59 197 81 369 252 447 445 49
-                                    121 56 168 61 377 6 237 6 235 -99 254 -82 14 -134 51 -170 120 -26 50 -28 61
-                                    -28 170 1 134 6 146 75 167 71 21 74 28 75 192 0 175 -17 268 -70 377 -54 112
-                                    -114 183 -228 270 -64 49 -107 91 -123 118 l-24 42 -5 768 -5 769 -24 19 c-21
-                                    17 -41 19 -196 19 -155 0 -175 -2 -196 -19z m271 -331 c0 -200 0 -201 -25
-                                    -225 -13 -14 -36 -25 -50 -25 -14 0 -37 11 -50 25 -25 24 -25 25 -25 225 l0
-                                    200 75 0 75 0 0 -200z m0 -1137 l0 -743 -75 0 -75 0 0 743 0 742 75 0 75 0 0
-                                    -742z m-277 -870 c16 -16 39 -18 203 -18 183 0 186 0 205 24 18 21 19 42 19
-                                    282 l0 259 53 -37 c170 -121 247 -274 247 -488 l-1 -100 -43 -26 c-27 -17 -55
-                                    -46 -72 -75 -29 -48 -29 -52 -29 -204 0 -181 14 -230 89 -316 41 -46 127 -100
-                                    189 -118 15 -5 17 -19 17 -115 0 -150 -20 -247 -74 -356 -69 -139 -166 -236
-                                    -304 -305 -33 -16 -63 -30 -66 -30 -3 0 -6 146 -6 324 0 312 -1 324 -21 350
-                                    l-20 26 -184 0 -184 0 -20 -26 c-20 -26 -21 -38 -21 -350 0 -178 -2 -324 -5
-                                    -324 -3 0 -35 14 -70 32 -127 61 -238 172 -303 303 -51 103 -63 159 -69 317
-                                    -5 138 -5 148 13 153 64 19 149 72 190 119 75 86 89 135 89 316 0 152 0 156
-                                    -29 204 -17 29 -45 58 -72 75 l-43 26 -1 97 c0 122 13 184 57 275 38 78 97
-                                    146 183 209 l55 41 5 -263 c4 -235 7 -265 23 -281z m277 -1343 l0 -271 -25
-                                    -24 c-31 -32 -69 -32 -100 0 l-25 24 0 271 0 270 75 0 75 0 0 -270z"/>
-                                    <path d="M3485 1975 c-14 -13 -25 -36 -25 -50 0 -14 11 -37 25 -50 24 -25 27
-                                    -25 200 -25 173 0 176 0 200 25 14 13 25 36 25 50 0 14 -11 37 -25 50 -24 25
-                                    -27 25 -200 25 -173 0 -176 0 -200 -25z"/>
-                                    <path d="M1686 3450 c-61 -24 -122 -81 -148 -137 l-19 -43 -357 0 c-230 0
-                                    -371 -4 -397 -11 -53 -15 -129 -91 -144 -144 -25 -92 -7 -163 59 -227 60 -57
-                                    95 -68 228 -68 96 0 105 2 127 25 14 13 25 36 25 50 0 14 -11 37 -25 50 -22
-                                    23 -31 25 -125 25 -94 0 -103 2 -125 25 -32 31 -32 69 0 100 l24 25 351 0 350
-                                    0 0 -642 c1 -512 3 -646 14 -660 22 -29 63 -38 177 -38 l109 0 -2 -776 -3
-                                    -777 -135 -46 c-111 -38 -137 -51 -149 -73 -20 -35 -6 -77 31 -98 26 -14 37
-                                    -12 203 43 124 42 179 65 190 80 13 19 15 123 15 804 l0 782 58 -21 c81 -31
-                                    253 -31 335 0 l57 21 0 -782 c0 -681 2 -785 15 -804 11 -15 66 -38 190 -80
-                                    166 -55 177 -57 203 -43 37 21 51 63 31 98 -12 22 -38 35 -149 73 l-135 46 -3
-                                    777 -2 776 109 0 c114 0 155 9 177 38 11 14 13 159 14 719 0 676 -1 705 -20
-                                    755 -26 68 -90 133 -158 158 -50 19 -77 20 -500 20 -417 -1 -450 -2 -496 -20z
-                                    m124 -825 l0 -695 -75 0 -75 0 0 645 c0 713 -2 686 63 725 18 11 44 20 60 20
-                                    l27 0 0 -695z m589 648 c-24 -129 -86 -254 -168 -338 -43 -44 -44 -45 -64 -28
-                                    -92 80 -169 224 -196 366 l-8 47 222 0 222 0 -8 -47z m242 32 c16 -9 39 -30
-                                    49 -48 19 -31 20 -55 20 -679 l0 -648 -75 0 -75 0 0 695 0 695 25 0 c15 0 39
-                                    -7 56 -15z m-538 -541 c33 -24 69 -44 82 -44 31 0 131 76 183 140 l42 53 0
-                                    -322 0 -321 -225 0 -225 0 0 321 0 322 43 -53 c23 -28 68 -72 100 -96z m307
-                                    -760 l0 -115 -67 -32 c-61 -29 -77 -32 -158 -32 -82 0 -97 3 -158 33 l-67 33
-                                    0 115 0 114 225 0 225 0 0 -116z"/>
-                                </g>
-                            </svg>
-                        </div>
-                        <div class="section-content">
-                            <h2>PROFILE</h2>
-                            <p>チェリスト 髙木優帆のプロフィールページです。</p>
-                            <a href="profile.html" class="section-button">詳しく見る</a>
-                        </div>
+            <style>
+              .guide-blocks { max-width: 1000px; margin: 0 auto; padding: 10px 20px 30px; }
+              .guide-block { display: flex; gap: 34px; padding: 36px 0; border-bottom: 1px solid #e4ddd2; align-items: flex-start; }
+              .guide-photo { flex: 0 0 300px; }
+              .guide-photo img { width: 100%; height: auto; display: block; }
+              .guide-body { flex: 1; min-width: 0; }
+              .guide-en { font-family: 'Playfair Display', 'Noto Serif JP', serif; font-size: 24px; letter-spacing: .22em; color: #50031a; font-weight: 600; }
+              .guide-ja { font-size: 11.5px; letter-spacing: .32em; color: #97897a; margin: 2px 0 16px; }
+              .guide-body p { line-height: 1.9; margin: 0 0 12px; }
+              .guide-link { color: #50031a; text-decoration: none; letter-spacing: .14em; font-size: .92em; border-bottom: 1px solid #50031a; padding-bottom: 2px; }
+              .guide-link:hover { opacity: .7; }
+              .guide-crow { display: flex; gap: 18px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid #eee7db; }
+              .guide-crow:last-child { border-bottom: none; }
+              .guide-d { font-family: 'Montserrat', sans-serif; font-weight: 600; color: #50031a; letter-spacing: .05em; white-space: nowrap; font-size: .9em; }
+              .guide-t { font-family: 'Noto Serif JP', serif; }
+              .guide-v { margin-left: auto; color: #7d7466; font-size: .85em; white-space: nowrap; }
+              .guide-links { margin: 14px 0 0; }
+              .guide-fees { border-collapse: collapse; margin: 4px 0 14px; }
+              .guide-fees td { padding: 3px 18px 3px 0; }
+              .guide-contact { text-align: center; padding: 38px 0 10px; }
+              .guide-contact p { line-height: 1.9; }
+              @media (max-width: 640px) {
+                .guide-block { flex-direction: column; }
+                .guide-photo { flex: none; width: 100%; }
+                .guide-crow { flex-wrap: wrap; gap: 2px 12px; }
+                .guide-v { margin-left: 0; }
+              }
+            </style>
+            <!-- ガイドブロック（旧カードセクションの置き換え） -->
+            <section class="guide-blocks">
+                <div class="guide-block">
+                    <div class="guide-photo">
+                        <img src="images/profile.jpg" alt="髙木優帆" loading="lazy">
                     </div>
-
-                    <!-- LESSON Section -->
-                    <div class="home-section">
-                        <div class="section-image">
-                            <svg class="section-icon" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-                                <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
-                                fill="#000000" stroke="none">
-                                <path d="M2294 4999 c-11 -6 -28 -23 -37 -39 -15 -25 -17 -67 -17 -354 0 -179
-                                -3 -326 -7 -326 -36 0 -219 -34 -274 -50 -274 -82 -506 -278 -639 -540 -87
-                                -172 -138 -373 -147 -580 -8 -185 11 -213 153 -224 115 -9 181 -31 225 -75 44
-                                -44 58 -90 60 -199 2 -70 -1 -86 -24 -125 -63 -106 -259 -232 -382 -244 -125
-                                -12 -141 -40 -132 -226 16 -321 141 -695 324 -971 114 -171 304 -352 473 -450
-                                140 -82 345 -148 505 -162 l73 -7 4 -129 3 -130 33 -29 c45 -40 99 -40 144 0
-                                l33 29 3 130 4 129 86 12 c324 45 579 175 803 409 276 288 465 742 486 1169 8
-                                183 -8 213 -122 226 -113 13 -269 99 -363 201 -67 74 -82 110 -82 194 0 57 5
-                                80 28 123 41 79 100 107 260 123 70 7 127 18 137 26 33 27 45 68 45 147 -1
-                                204 -82 439 -227 657 -82 124 -265 311 -377 386 -128 85 -288 150 -413 168
-                                l-48 7 -5 335 c-5 359 -6 366 -57 389 -45 20 -92 13 -124 -18 l-29 -29 0 -402
-                                c0 -438 1 -447 57 -468 15 -6 60 -13 98 -17 294 -26 558 -205 748 -508 86
-                                -137 157 -329 157 -426 l0 -36 -76 -13 c-134 -21 -241 -81 -305 -171 -67 -94
-                                -104 -261 -80 -370 41 -192 250 -394 494 -478 67 -22 76 -29 72 -47 -2 -12 -7
-                                -50 -10 -86 -21 -214 -112 -485 -229 -684 -237 -400 -595 -606 -1052 -606
-                                -198 0 -371 39 -528 120 -274 141 -509 433 -634 791 -36 101 -78 288 -87 379
-                                -3 36 -8 75 -11 87 -4 19 2 24 38 34 217 57 436 247 489 422 19 59 21 85 16
-                                167 -15 241 -121 380 -332 436 -27 8 -63 14 -79 14 l-29 0 6 93 c17 248 124
-                                486 291 644 157 150 335 222 591 239 107 7 146 22 164 61 7 16 11 158 11 424
-                                l0 401 -29 29 c-31 31 -84 38 -127 18z"/>
-                                <path d="M2293 3718 c-11 -5 -28 -24 -37 -42 -16 -28 -17 -141 -14 -1343 l3
-                                -1311 24 -26 c48 -51 142 -40 170 20 8 18 11 392 11 1340 l0 1316 -29 29 c-32
-                                31 -84 38 -128 17z"/>
-                                <path d="M2699 3701 l-29 -29 0 -1317 c0 -1430 -3 -1357 55 -1383 47 -22 84
-                                -15 121 22 l34 34 0 1311 c0 994 -3 1316 -12 1336 -27 60 -120 74 -169 26z"/>
-                            </g>
-                        </svg>
-                    </div>
-                    <div class="section-content">
-                        <h2>LESSON</h2>
-                        <p>初心者から上級者まで、それぞれのレベルに合わせたレッスンを提供しています。</p>
-                        <a href="lesson.html" class="section-button">詳しく見る</a>
+                    <div class="guide-body">
+                        <div class="guide-en">PROFILE</div>
+                        <div class="guide-ja">プロフィール</div>
+                        <p>愛知県名古屋市出身。12歳よりチェロを始める。ザルツブルク・モーツァルト国際室内楽コンクール、ベヒシュタイン室内楽コンクールで最高位受賞。</p>
+                        <p>現在、神奈川フィルハーモニー管弦楽団次席チェロ奏者。室内楽にも力を入れており、カルテット・シュトゥルム、トリオ・アンダンティーノのメンバーとして活動するほか、石田組のコンサートツアーにも参加している。</p>
+                        <a class="guide-link" href="profile.html">プロフィール全文へ →</a>
                     </div>
                 </div>
-
-                <!-- CONCERT Section -->
-                <div class="home-section">
-                    <div class="section-image">
-                        <svg class="section-icon" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-                            <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
-                            fill="#000000" stroke="none">
-                                <path d="M2405 4924 c-354 -35 -606 -101 -870 -228 -251 -120 -449 -261 -649
-                                -462 -371 -370 -587 -804 -673 -1349 -12 -78 -17 -213 -20 -608 l-5 -507 206
-                                0 206 0 0 475 c0 521 6 600 60 812 176 681 722 1227 1403 1403 317 81 677 81
-                                994 0 391 -101 740 -323 1010 -642 181 -214 322 -486 393 -761 54 -212 60
-                                -291 60 -812 l0 -475 206 0 206 0 -5 508 c-3 394 -8 529 -20 607 -69 435 -214
-                                784 -469 1122 -94 124 -307 337 -431 431 -338 255 -704 407 -1122 468 -100 14
-                                -404 26 -480 18z"/>
-                                <path d="M2384 4130 c-603 -64 -1124 -479 -1317 -1050 -76 -225 -87 -329 -87
-                                -877 l0 -433 199 0 199 0 5 463 c5 504 9 547 67 714 96 278 295 511 554 649
-                                175 93 349 135 556 135 207 0 381 -42 556 -135 259 -138 458 -371 554 -649 58
-                                -167 62 -210 67 -714 l5 -463 199 0 199 0 0 433 c0 237 -5 474 -10 525 -39
-                                366 -194 694 -451 951 -338 338 -809 502 -1295 451z"/>
-                                <path d="M2386 3334 c-163 -36 -271 -97 -391 -218 -100 -101 -157 -195 -196
-                                -326 -22 -73 -23 -90 -27 -547 l-3 -473 200 0 201 0 0 410 c0 265 4 428 11
-                                462 34 158 150 269 313 299 205 38 401 -94 445 -299 7 -34 11 -197 11 -462 l0
-                                -410 201 0 200 0 -3 473 c-4 457 -5 474 -27 547 -40 134 -95 224 -201 330
-                                -106 106 -199 162 -330 200 -100 29 -305 36 -404 14z"/>
-                                <path d="M96 1195 c-53 -212 -96 -392 -96 -400 0 -13 284 -15 2560 -15 2276 0
-                                2560 2 2560 15 0 8 -43 188 -96 400 l-96 385 -2368 0 -2368 0 -96 -385z"/>
-                                <path d="M0 395 l0 -205 2560 0 2560 0 0 205 0 205 -2560 0 -2560 0 0 -205z"/>
-                            </g>
-                        </svg>
-                    </div>
-                    <div class="section-content">
-                        <h2>CONCERT</h2>
-                        <p>今後の演奏会やイベントのスケジュールをご確認いただけます。</p>
-                        <a href="concerts.html" class="section-button">詳しく見る</a>
+                <div class="guide-block">
+                    <div class="guide-body">
+                        <div class="guide-en">CONCERT</div>
+                        <div class="guide-ja">ソロ・室内楽の公演予定</div>
+                        <div id="guide-concert-list"></div>
+                        <p id="guide-concert-empty" style="display: none;">次回の公演は決まり次第、こちらでお知らせします。</p>
+                        <p class="guide-links" id="guide-concert-more"><a class="guide-link" href="concerts.html">コンサート情報一覧へ →</a></p>
+                        <p class="guide-links"><a class="guide-link" href="https://www.kanaphil.or.jp/concert/" target="_blank" rel="noopener noreferrer">神奈川フィルハーモニー管弦楽団の公演予定 →</a></p>
                     </div>
                 </div>
-
-                <!-- CONTACT Section -->
-                <div class="home-section">
-                    <div class="section-image">
-                        <svg class="section-icon" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-                            <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
-                            fill="#000000" stroke="none">
-                                <path d="M706 4194 c-196 -47 -374 -227 -421 -425 -22 -96 -22 -2322 0 -2418
-                                48 -201 225 -378 426 -426 56 -13 293 -15 1849 -15 1556 0 1793 2 1849 15 201
-                                48 378 225 426 426 22 96 22 2322 0 2418 -48 201 -225 378 -426 426 -93 22
-                                -3612 21 -3703 -1z m3675 -327 c47 -23 103 -79 126 -126 17 -34 18 -95 18
-                                -1181 0 -1086 -1 -1147 -18 -1181 -23 -47 -79 -103 -126 -126 -34 -17 -116
-                                -18 -1821 -18 -1705 0 -1787 1 -1821 18 -47 23 -103 79 -126 126 -17 34 -18
-                                97 -21 1161 -2 832 0 1135 9 1165 21 75 86 143 163 172 23 9 464 11 1806 10
-                                1693 -2 1777 -3 1811 -20z"/>
-                                <path d="M1416 3337 c-74 -41 -102 -139 -63 -214 13 -24 159 -131 569 -419
-                                306 -215 572 -394 596 -402 36 -12 48 -12 85 0 23 8 289 187 595 402 410 288
-                                556 395 569 419 23 44 21 116 -3 158 -37 63 -123 94 -190 69 -15 -6 -250 -166
-                                -521 -356 l-492 -346 -483 339 c-266 186 -499 346 -518 355 -46 24 -97 22
-                                -144 -5z"/>
-                            </g>
-                        </svg>
+                <div class="guide-block">
+                    <div class="guide-photo">
+                        <img src="images/top-lesson.jpg" alt="演奏する髙木優帆" loading="lazy">
                     </div>
-                    <div class="section-content">
-                        <h2>CONTACT</h2>
-                        <p>レッスンや演奏依頼などについてのお問い合わせはこちらからお願いします。</p>
-                        <a href="contact.html" class="section-button">詳しく見る</a>
+                    <div class="guide-body">
+                        <div class="guide-en">LESSON</div>
+                        <div class="guide-ja">レッスン</div>
+                        <p>初めてチェロに触れるお子さまから、経験者の方まで。レベルやご希望に合わせた個人レッスンを行っています。</p>
+                        <table class="guide-fees">
+                            <tr><td>スタンダード（一般）</td><td>70分</td><td>7,000円（目安）</td></tr>
+                            <tr><td>キッズ（小学生以下）</td><td>45分</td><td>4,500円（目安）</td></tr>
+                        </table>
+                        <a class="guide-link" href="lesson.html">レッスンのご案内へ →</a>
                     </div>
                 </div>
-            </div>
-
-
-        </section>          
+                <div class="guide-contact">
+                    <div class="guide-en">CONTACT</div>
+                    <div class="guide-ja">お問い合わせ</div>
+                    <p>レッスンや演奏のご依頼など、お気軽にご連絡ください。</p>
+                    <a class="guide-link" href="contact.html">お問い合わせフォームへ →</a>
+                </div>
+            </section>          
     </main>
     <!-- トップに戻るボタン -->
     <div id="back-to-top" class="back-to-top">
@@ -738,6 +624,33 @@
   h += '<span class="section-button next-detail-btn">詳しく見る</span>';
   h += '</div></div>';
   slot.innerHTML = h;
+})();
+</script>
+<script>
+(function () {
+  var list = document.getElementById('guide-concert-list');
+  if (!list || typeof CONCERTS === 'undefined') return;
+  function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  var WD = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var upcoming = CONCERTS.map(function (c) {
+    var m = String(c.date || '').match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/);
+    return m ? { c: c, d: new Date(+m[1], +m[2] - 1, +m[3]) } : null;
+  }).filter(function (x) { return x && x.d >= today; })
+    .sort(function (a, b) { return a.d - b.d; })
+    .slice(0, 3);
+  if (!upcoming.length) {
+    document.getElementById('guide-concert-empty').style.display = 'block';
+    var more = document.getElementById('guide-concert-more');
+    if (more) more.style.display = 'none';
+    return;
+  }
+  list.innerHTML = upcoming.map(function (x) {
+    var d = x.d;
+    var ds = d.getFullYear() + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + ('0' + d.getDate()).slice(-2) + ' ' + WD[d.getDay()];
+    var title = (x.c.title || '').replace(/\n/g, ' ');
+    return '<div class="guide-crow"><span class="guide-d">' + ds + '</span><span class="guide-t">' + esc(title) + '</span><span class="guide-v">' + esc(x.c.venue || '') + '</span></div>';
+  }).join('');
 })();
 </script>
 
