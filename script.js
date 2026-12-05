@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (scrollIndicator) {
         scrollIndicator.addEventListener('click', function() {
             // ホームセクションへスムーズにスクロール
-            const homeSections = document.querySelector('.home-sections');
+            const homeSections = document.querySelector('.guide-blocks, .home-sections');
             if (homeSections) {
                 homeSections.scrollIntoView({ behavior: 'smooth' });
             }
@@ -155,7 +155,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // タッチデバイスのためのタッチイベント追加
         scrollIndicator.addEventListener('touchend', function(e) {
             e.preventDefault();
-            const homeSections = document.querySelector('.home-sections');
+            const homeSections = document.querySelector('.guide-blocks, .home-sections');
             if (homeSections) {
                 homeSections.scrollIntoView({ behavior: 'smooth' });
             }
