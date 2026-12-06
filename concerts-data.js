@@ -81,7 +81,7 @@ const CONCERTS = [
   lines: ["要予約：定員に達したため、受付は終了いたしました。"],
   program: ["モーツァルト：弦楽四重奏曲 第14番 ト長調 K.387 『春』", "ベートーヴェン：弦楽四重奏曲 第5番 イ長調 Op.18-5より 第1楽章、第3楽章", "ドビュッシー：弦楽四重奏曲 ト短調 作品10"],
   link: { url: "https://www.bmw.co.jp/ja/campaign/2025/bmw_believes_in_classical_music.html", text: "公式サイト" },
-  image: "images/BMW_concert.png", imageTitle: "BMW BELIEVES in Classical Music", alt: "カルテット・シュトゥルム画像"
+  image: "images/BMW_concert.jpg", imageTitle: "BMW BELIEVES in Classical Music", alt: "カルテット・シュトゥルム画像"
 },
 {
   date: "2025/10/19",
@@ -91,7 +91,7 @@ const CONCERTS = [
   lines: ["料金：先着順 ※参加費や応募方法の詳細は公式サイト参照"],
   program: ["プログラム：未定"],
   link: { url: "https://apa-music.org/event/index.html", text: "公式サイト" },
-  image: "images/apacello_concert.png", imageTitle: "apa", alt: "apa画像"
+  image: "images/apacello_concert.jpg", imageTitle: "apa", alt: "apa画像"
 },
 {
   date: "2025/10/31",
@@ -101,7 +101,7 @@ const CONCERTS = [
   lines: ["料金：無料 ※要事前申込(公式サイト参照)"],
   program: ["高木優帆はカルテット・シュトゥルムに出演いたします。"],
   link: { url: "https://www.chambermusic-toyama.jp/pdf/2025/2025.pdf", text: "公式パンフレット" },
-  image: "images/toyama_concert.png", imageTitle: "カルテット・シュトゥルム画像", alt: "カルテット・シュトゥルム画像"
+  image: "images/toyama_concert.jpg", imageTitle: "カルテット・シュトゥルム画像", alt: "カルテット・シュトゥルム画像"
 },
 {
   date: "2025/11/3",
@@ -111,7 +111,7 @@ const CONCERTS = [
   lines: ["料金：無料"],
   program: ["高木優帆はカルテット・シュトゥルムに出演いたします。"],
   link: { url: "https://www.chambermusic-toyama.jp/pdf/2025/2025.pdf", text: "公式パンフレット" },
-  image: "images/toyama_concert.png", imageTitle: "カルテット・シュトゥルム", alt: "カルテット・シュトゥルム画像"
+  image: "images/toyama_concert.jpg", imageTitle: "カルテット・シュトゥルム", alt: "カルテット・シュトゥルム画像"
 },
 {
   date: "2025/11/16",
@@ -121,7 +121,7 @@ const CONCERTS = [
   lines: ["料金：一般：3,000円 学生：1,000円"],
   program: ["ブラームス：ピアノ三重奏曲 第1番 ロ長調 作品8", "メンデルスゾーン：ピアノ三重奏曲 第2番 ハ短調 作品66"],
   link: { url: "https://cosmos-ep.com/event/20251116-2", text: "公式サイト" },
-  image: "images/alto_concert.png", imageTitle: "トリオ・アンダンティーノ", alt: "トリオ・アンダンティーノ画像"
+  image: "images/alto_concert.jpg", imageTitle: "トリオ・アンダンティーノ", alt: "トリオ・アンダンティーノ画像"
 },
 {
   date: "2025/12/30",
@@ -151,7 +151,7 @@ const CONCERTS = [
   lines: ["無料(※ラ・フォル・ジュルネ期間中の有料公演のチケットもしくはチケットの半券をお持ちください)"],
   program: ["高木優帆はカルテット・シュトゥルムに出演いたします。"],
   link: { url: "https://fan.pia.jp/piaclafan/news/detail/507/", text: "公式サイト" },
-  image: "images/lfj_concert.png", imageTitle: "カルテット・シュトゥルム", alt: "カルテット・シュトゥルム"
+  image: "images/lfj_concert.jpg", imageTitle: "カルテット・シュトゥルム", alt: "カルテット・シュトゥルム"
 },
 {
   date: "2026/5/9",
@@ -240,7 +240,7 @@ const CONCERTS = [
   venue: "エポックなかはら ホール(川崎市総合福祉センター)",
   lines: ["料金：3歳～小学生：1,000円、中高生：2,000円、おとな：3,500円", "お問い合わせ：090-2330-8399"],
   program: ["ブラームス：ハンガリー舞曲第5番", "ピアソラ：リベルタンゴ", "葉加瀬太郎：情熱大陸　他"],
-  image: "images/oyako_concert.png", imageTitle: "おやこでたのしむ", alt: "おやこでたのしむ"
+  image: "images/oyako_concert.jpg", imageTitle: "おやこでたのしむ", alt: "おやこでたのしむ"
 },
 {
   date: "2026/12/27",
@@ -260,6 +260,6 @@ const CONCERTS = [
   lines: ["料金：未定"],
   program: ["ボロディン：韃靼人の踊り", "ドヴォルザーク：チェロ協奏曲（ソリスト：髙木優帆）", "ラフマニノフ：交響的舞曲"],
   link: { url: "https://tenephil.jp/concert.html", text: "公式サイト" },
-  image: "images/tenephil2026.png", imageTitle: "テネフィル2026", alt: "テネフィル2026"
+  image: "images/tenephil2026.jpg", imageTitle: "テネフィル2026", alt: "テネフィル2026"
 },
 ];
