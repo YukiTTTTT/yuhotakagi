@@ -1664,6 +1664,15 @@ details.faq-item summary { font-weight: 600; }
 .lesson-section ul li { padding: 2px 0 2px 20px; line-height: 1.75; }
 .lesson-section ul li::before { top: .86em; transform: translateY(-50%); font-size: 1.05em; }
 .lesson-section { border-top: 1px solid #ddd2bf !important; }
+.lesson-section h3 { border-bottom: none !important; }
+.apply-h { border-left: none !important; font-size: 19px; position: relative; padding-bottom: 10px; }
+.apply-h::after { content: ''; position: absolute; left: 0; bottom: 0; width: 34px; border-bottom: 2px solid #c9a24d; }
+.price-table th { color: #50031a !important; font-weight: 600; border-bottom: 2px solid #c9a24d !important; }
+@media screen and (max-width: 768px) {
+  .price-table tr { border-bottom: 1px solid #ddd2bf; padding: 10px 0; }
+  .price-table td:nth-child(4) { font-weight: 600; color: #50031a; }
+}
+
 
 
 @media screen and (max-width: 768px) {
