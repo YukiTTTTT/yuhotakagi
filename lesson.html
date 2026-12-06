@@ -1259,6 +1259,41 @@
             margin-bottom: 8px !important;
         }
         }
+
+        /* === 新デザイン（トップ・プロフィールに統一） === */
+        body.lesson-page { background: #fbf9f5; }
+        .lesson { background: transparent; border: none; border-radius: 0; box-shadow: none; max-width: 880px; margin: 6px auto 0; padding: 24px 24px 52px; }
+        .lesson .page-title { text-align: left !important; font-size: 24px; letter-spacing: .22em; color: #50031a; border-bottom: none; padding-bottom: 0; margin-bottom: 4px; }
+        .lesson .page-title::after { display: none; }
+        .lesson-sub { text-align: left; font-size: 12px; letter-spacing: .32em; color: #97897a; margin: 0; }
+        .lesson-section { background: transparent; box-shadow: none; border-radius: 0; border-top: 1px solid #e5ded2; padding: 30px 0 6px; margin: 30px 0 0; }
+        .lesson-section h3 { font-family: 'Noto Serif JP', serif; font-size: 17px; letter-spacing: .14em; color: #50031a; padding-left: 0 !important; display: flex; align-items: center; gap: 9px; }
+        .lesson-section h3 svg { width: 19px; height: 19px; flex: 0 0 19px; }
+        .lesson-section h3 svg[fill="#50031a"] { fill: #a8842c; }
+        .lesson-section h3 svg[stroke="#50031a"] { stroke: #a8842c; }
+        .price-table { box-shadow: none; border-radius: 0; }
+        .price-table th { background: transparent; color: #97897a; font-weight: 400; font-size: 13px; letter-spacing: .08em; border-bottom: 1px solid #ece5d8; padding: 10px 8px 10px 0; }
+        .price-table td { border-bottom: 1px solid #ece5d8; padding: 10px 8px 10px 0; }
+        .price-table tr:nth-child(even) { background: transparent; }
+        .price-table tr:hover { background: transparent; }
+        .price-table .price { text-align: left; font-weight: 400; color: inherit; }
+        .apply-h { font-family: 'Noto Serif JP', serif; font-size: 17px; letter-spacing: .14em; color: #50031a; border-top: 1px solid #e5ded2; padding-top: 30px; margin-top: 30px; }
+        .contact-option-card { background: transparent; border: none; box-shadow: none; }
+        .contact-option-link { background: none; color: #50031a; border: none; border-bottom: 1px solid #50031a; border-radius: 0; box-shadow: none; padding: 0 15px 2px 0; position: relative; font-size: 14.5px; letter-spacing: .08em; display: inline-block; }
+        .contact-option-link::after { content: ''; position: absolute; right: 0; bottom: -1px; width: 9px; border-top: 1px solid #50031a; transform-origin: right center; transform: rotate(45deg); }
+        .email-guidelines { background: transparent; border: none; }
+        .faq-title { text-align: left; font-size: 20px; color: #50031a; }
+        .faq-title::after { display: none; }
+        details.faq-item { border: none; border-top: 1px solid #ece5d8; border-radius: 0; box-shadow: none; margin-bottom: 0; overflow: visible; }
+        details.faq-item summary { background: transparent; text-align: left; padding-left: 0; }
+        details.faq-item .faq-content { background: transparent; text-align: left; padding: 4px 0 18px; }
+        @media screen and (max-width: 768px) {
+          .price-table thead { display: none; }
+          .price-table tr { display: block; margin-bottom: 6px; }
+          .price-table td { display: inline; border: none; padding: 0; margin-right: .5em; }
+          .price-table td:nth-child(3)::after { content: "／"; margin-left: .5em; }
+        }
+
     </style>
     <!-- 共通のJavaScript -->
     <script>
@@ -1389,6 +1424,7 @@
                 </div>
                 <section class="lesson">
                     <h2 class="page-title">LESSON</h2>
+                    <p class="lesson-sub">レッスン</p>
                     <p>東京藝術大学出身、現役オーケストラ奏者として、チェロの魅力を皆様にお伝えしたいと思っています。
                     <br>これまでのオーケストラでの豊富な経験を活かし、基礎から応用まで、生徒様のレベルに合わせて丁寧でわかりやすいレッスンを心がけています。
                     初心者の方から経験者の方まで、安心して受講いただけます。
@@ -1459,7 +1495,7 @@
                         </div>
                     </div>
 
-                    <h3>お申し込み方法</h3>
+                    <h3 class="apply-h">お申し込み方法</h3>
                 <!-- お申し込み方法をより目立たせる -->
                 <div class="contact-method-intro">
                     レッスンのお申し込み・ご質問は以下の方法で承ります。
