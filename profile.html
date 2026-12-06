@@ -591,6 +591,31 @@
         padding: 0 10px;
       }
     }
+
+    /* === 新デザイン（トップページに統一） === */
+    body.profile-page { background: #fbf9f5; }
+    .profile { background: transparent; box-shadow: none; max-width: 880px; margin: 6px auto 0; padding: 24px 24px 52px; }
+    .profile:hover { box-shadow: none; }
+    .page-title { text-align: left; font-size: 30px; letter-spacing: .22em; color: #50031a; padding-bottom: 0; margin-bottom: 4px; }
+    .page-title::after { display: none; }
+    .profile-sub { text-align: left; font-size: 12px; letter-spacing: .32em; color: #a8842c; margin: 0 0 8px; }
+    .profile-head { display: flex; gap: 36px; align-items: flex-start; margin-top: 22px; }
+    .profile-head .profile-img { margin: 0; max-width: 300px; border-radius: 0; }
+    .profile-head-text { flex: 1; min-width: 0; }
+    .profile-name { text-align: left; font-size: 30px; margin: 0 0 4px; padding-bottom: 0; }
+    .profile-name::after { display: none; }
+    .profile-title { text-align: left; margin: 14px 0 0; padding: 10px 0; border-top: 1px solid #e5ded2; border-bottom: 1px solid #e5ded2; letter-spacing: .06em; }
+    .profile-bio { max-width: none; margin: 30px 0 0; font-size: 15px; color: #33302b; }
+    .profile-links { justify-content: flex-start; gap: 28px; }
+    .profile-links .section-button { background: none; color: #50031a; border: none; border-bottom: 1px solid #50031a; border-radius: 0; box-shadow: none; padding: 0 0 2px; font-size: 14.5px; letter-spacing: .08em; }
+    .profile-links .section-button:hover { background: none; color: #50031a; }
+    .gallery-credit { text-align: left; }
+    @media screen and (max-width: 768px) {
+      .profile { padding: 18px 18px 44px; }
+      .profile-head { flex-direction: column; gap: 18px; }
+      .profile-head .profile-img { max-width: 100%; width: 100%; }
+    }
+
     </style>
 
     <!-- 共通のJavaScript最適化 -->
@@ -694,12 +719,17 @@
             </div>
             <section class="profile">
                 <h2 class="page-title">PROFILE</h2>
+                <p class="profile-sub">プロフィール</p>
+                <div class="profile-head">
                 <img src="images/profile.jpg" alt="髙木優帆" class="profile-img">
+                <div class="profile-head-text">
                 <p class="profile-name">
                     <span class="jp-name">髙木優帆</span>
                     <span class="en-name">Yuho Takagi</span>
                 </p>
                 <p class="profile-title">神奈川フィルハーモニー管弦楽団 次席チェロ奏者</p>
+                </div>
+                </div>
                 <div class="profile-bio">
                     <p>愛知県名古屋市出身。</p>
                     <p>12歳よりチェロを始める。ザルツブルク・モーツァルト国際室内楽コンクール、ベヒシュタイン室内楽コンクールで最高位受賞。</p>
