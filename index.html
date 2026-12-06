@@ -401,6 +401,11 @@
     .hero-text p { letter-spacing: .55em; }
     .hero-text p::after { content: ""; display: block; width: 44px; height: 1px; background: #c9a24b; margin: 16px auto 0; }
     .scroll-indicator { z-index: 2; opacity: .85; }
+    /* PC: ヒーロー上ではヘッダーを透明にし、スクロールでワイン地に戻す（トップのみ） */
+    @media screen and (min-width: 1025px) {
+      .home-page nav { background: transparent; justify-content: flex-end; padding-right: 30px; transition: background-color .35s ease; }
+      .home-page nav.nav-solid { background: rgba(80, 3, 26, 1); }
+    }
     .home-page .scroll-indicator svg { animation: guideBob 1.8s ease-in-out infinite; }
     @keyframes guideBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
     @media screen and (max-width: 1024px) and (orientation: portrait) {
@@ -681,5 +686,20 @@
 </script>
 <script src="concert-modal.js"></script>
 <script src="modal-enhancements.js"></script>
+
+<script>
+(function () {
+  var nav = document.querySelector('.home-page nav');
+  var hero = document.querySelector('.home-page .hero');
+  if (!nav || !hero) return;
+  function onScroll() {
+    var limit = hero.offsetHeight - 80;
+    if (window.scrollY > limit) { nav.classList.add('nav-solid'); }
+    else { nav.classList.remove('nav-solid'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>
