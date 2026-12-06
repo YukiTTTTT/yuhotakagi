@@ -610,9 +610,12 @@
     .profile-links .section-button { background: none; color: #50031a; border: none; border-bottom: 1px solid #50031a; border-radius: 0; box-shadow: none; padding: 0 0 2px; font-size: 14.5px; letter-spacing: .08em; }
     .profile-links .section-button:hover { background: none; color: #50031a; }
     .gallery-credit { text-align: left; }
+    .profile-links .section-button { position: relative; padding-right: 15px; }
+    .profile-links .section-button::after { content: ''; position: absolute; right: 0; bottom: -1px; width: 9px; border-top: 1px solid #50031a; transform-origin: right center; transform: rotate(-45deg); }
     @media screen and (max-width: 768px) {
       .profile { padding: 18px 18px 44px; }
       .profile-head { flex-direction: column; gap: 18px; }
+      .profile-title .title-role { display: block; }
       .profile-head .profile-img { max-width: 100%; width: 100%; }
     }
 
@@ -724,10 +727,10 @@
                 <img src="images/profile.jpg" alt="髙木優帆" class="profile-img">
                 <div class="profile-head-text">
                 <p class="profile-name">
-                    <span class="jp-name">髙木優帆</span>
+                    <span class="jp-name">髙木 優帆</span>
                     <span class="en-name">Yuho Takagi</span>
                 </p>
-                <p class="profile-title">神奈川フィルハーモニー管弦楽団 次席チェロ奏者</p>
+                <p class="profile-title">神奈川フィルハーモニー管弦楽団 <span class="title-role">次席チェロ奏者</span></p>
                 </div>
                 </div>
                 <div class="profile-bio">
