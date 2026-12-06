@@ -1656,6 +1656,16 @@ body.lesson-page { background: #fbf9f5; }
 details.faq-item { border: none !important; border-top: 1px solid #ece5d8 !important; border-radius: 0 !important; box-shadow: none !important; margin-bottom: 0; overflow: visible; }
 details.faq-item summary { background: transparent !important; text-align: left; padding-left: 0; }
 details.faq-item .faq-content { background: transparent !important; text-align: left; padding: 4px 0 18px; }
+details.faq-item[open] summary { background: #50031a !important; color: #fff !important; padding: 12px 40px 12px 16px; }
+details.faq-item[open] summary::after { color: #fff !important; }
+details.faq-item summary { font-weight: 600; }
+.lesson-section h3 { font-size: 19px; position: relative; padding-bottom: 10px; }
+.lesson-section h3::after { content: ''; position: absolute; left: 0; bottom: 0; width: 34px; border-bottom: 2px solid #c9a24d; }
+.lesson-section ul li { padding: 2px 0 2px 20px; line-height: 1.75; }
+.lesson-section ul li::before { top: .86em; transform: translateY(-50%); font-size: 1.05em; }
+.lesson-section { border-top: 1px solid #ddd2bf !important; }
+
+
 @media screen and (max-width: 768px) {
   .price-table thead { display: none; }
   .price-table tr { display: block; margin-bottom: 6px; }
