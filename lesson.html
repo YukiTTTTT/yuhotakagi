@@ -1623,5 +1623,45 @@
     
     <script src="script.js"></script>
     <!-- デザイン改善用のスクリプト -->
+<style>
+/* === 新デザイン上書き（最終・独立ブロック） === */
+body.lesson-page { background: #fbf9f5; }
+.lesson { background: transparent !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; max-width: 880px; margin: 6px auto 0; padding: 24px 24px 52px; }
+.lesson .page-title { text-align: left !important; font-size: 24px; letter-spacing: .22em; color: #50031a; border-bottom: none !important; padding-bottom: 0; margin-bottom: 4px; }
+.lesson .page-title::after { display: none !important; }
+.lesson-sub { text-align: left !important; font-size: 12px; letter-spacing: .32em; color: #97897a; margin: 0; }
+.lesson p { text-align: left; }
+.lesson-section { background: transparent !important; background-color: transparent !important; box-shadow: none !important; border: none !important; border-top: 1px solid #e5ded2 !important; border-radius: 0 !important; padding: 30px 0 6px !important; margin: 30px 0 0 !important; overflow: visible !important; }
+.lesson-section::before { display: none !important; }
+.lesson-section:hover { box-shadow: none !important; transform: none !important; }
+.lesson-section h3 { font-family: 'Noto Serif JP', serif; font-size: 17px; letter-spacing: .14em; color: #50031a; text-align: left; padding-left: 0 !important; display: flex; align-items: center; gap: 9px; }
+.lesson-section h3 svg { width: 19px; height: 19px; flex: 0 0 19px; }
+.lesson-section h3 svg[fill="#50031a"] { fill: #a8842c; }
+.lesson-section h3 svg[stroke="#50031a"] { stroke: #a8842c; }
+.lesson-section ul li { background: transparent !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; padding: 3px 0 3px 20px; margin-bottom: 0; text-align: left; }
+.lesson-section ul li::before { left: 0; color: #a8842c; }
+.price-table { box-shadow: none !important; border-radius: 0 !important; }
+.price-table th { background: transparent !important; background-color: transparent !important; color: #97897a !important; font-weight: 400; font-size: 13px; letter-spacing: .08em; border-bottom: 1px solid #ece5d8; padding: 10px 8px 10px 0; }
+.price-table td { background: transparent !important; border-bottom: 1px solid #ece5d8; padding: 10px 8px 10px 0; }
+.price-table tr:nth-child(even) { background: transparent !important; }
+.price-table tr:hover { background: transparent !important; }
+.price-table .price { text-align: left; font-weight: 400; color: inherit; }
+.apply-h { font-family: 'Noto Serif JP', serif; font-size: 17px; letter-spacing: .14em; color: #50031a; text-align: left; border-top: 1px solid #e5ded2; padding-top: 30px; margin-top: 30px; }
+.contact-option-card { background: transparent !important; border: none !important; box-shadow: none !important; }
+.contact-option-link { background: none !important; color: #50031a !important; border: none !important; border-bottom: 1px solid #50031a !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 15px 2px 0; position: relative; font-size: 14.5px; letter-spacing: .08em; display: inline-block; }
+.contact-option-link::after { content: ''; position: absolute; right: 0; bottom: -1px; width: 9px; border-top: 1px solid #50031a; transform-origin: right center; transform: rotate(45deg); }
+.email-guidelines { background: transparent !important; border: none !important; }
+.faq-title { text-align: left !important; font-size: 20px; color: #50031a; }
+.faq-title::after { display: none !important; }
+details.faq-item { border: none !important; border-top: 1px solid #ece5d8 !important; border-radius: 0 !important; box-shadow: none !important; margin-bottom: 0; overflow: visible; }
+details.faq-item summary { background: transparent !important; text-align: left; padding-left: 0; }
+details.faq-item .faq-content { background: transparent !important; text-align: left; padding: 4px 0 18px; }
+@media screen and (max-width: 768px) {
+  .price-table thead { display: none; }
+  .price-table tr { display: block; margin-bottom: 6px; }
+  .price-table td { display: inline; border: none; padding: 0; margin-right: .5em; }
+  .price-table td:nth-child(3)::after { content: "／"; margin-left: .5em; }
+}
+</style>
 </body>
 </html>
