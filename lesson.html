@@ -1501,35 +1501,21 @@
                         </div>
                     </div>
 
-                    <h3 class="apply-h">お申し込み方法</h3>
-                <!-- お申し込み方法をより目立たせる -->
+                    <h3 class="apply-h">お問い合わせ方法</h3>
                 <div class="contact-method-intro">
-                    レッスンのお申し込み・ご質問は以下の方法で承ります。
+                    レッスンのお申し込み・ご質問は、フォームまたはメールで承ります。
                 </div>
 
-                <!-- タブナビゲーション -->
-                <div class="contact-tabs">
-                    <button id="form-tab" class="tab-button active">フォームでお問い合わせ</button>
-                    <button id="email-tab" class="tab-button">メールでお問い合わせ</button>
+                <div class="apply-block">
+                    <h4 class="apply-sub"><span class="apply-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>フォームでのお問い合わせ</h4>
+                    <p>必要事項をご入力のうえ、送信してください。内容を確認し、ご連絡いたします。</p>
+                    <a href="contact.html?type=lesson" class="btn-form">お問い合わせフォームへ</a>
                 </div>
 
-                <!-- フォームタブのコンテンツ -->
-                <div id="form-content" class="tab-content active">
-                    <div class="contact-options">
-                        <div class="contact-option-card">
-                            <div class="form-content-header">
-                                <p>レッスンのお申し込み・ご質問はお問い合わせフォームから承っております。</p>
-                            </div>
-                            <a href="contact.html?type=lesson" class="contact-option-link">お問い合わせフォームへ</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- メールタブのコンテンツ -->
-                <div id="email-content" class="tab-content">
+                <div class="apply-block">
+                    <h4 class="apply-sub"><span class="apply-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>メールでのお問い合わせ</h4>
                     <div class="email-contact">
                         <p>以下のボタンからメールアプリを起動し、直接お問い合わせいただけます。</p>
-                        
                         <div class="email-guidelines">
                             <h4>メール送信時のガイドライン</h4>
                             <ul>
@@ -1539,7 +1525,6 @@
                                 <li>※ レッスン希望の日時があれば、候補日をいくつかお知らせください。</li>
                             </ul>
                         </div>
-                        
                         <a href="mailto:contact@yuhotakagi.com?subject=レッスンについて" class="email-button">メールを送る</a>
                     </div>
                 </div>
@@ -1674,8 +1659,17 @@ details.faq-item summary { font-weight: 600; }
 .lesson p, .lesson-section li, .price-table th, .price-table td, .price-note p, details.faq-item .faq-content, .contact-method-intro, .tab-button, .email-guidelines li { font-family: 'Noto Sans JP', sans-serif; }
 .email-guidelines { background: transparent !important; background-color: transparent !important; padding: 0 !important; border-radius: 0 !important; }
 .email-guidelines h4 { color: #50031a; font-size: 15px; margin-bottom: 8px; }
-.email-button { background: #50031a !important; background-color: #50031a !important; color: #fff !important; border: 1px solid #50031a; border-radius: 0 !important; box-shadow: none !important; padding: 12px 32px; }
-.email-button:hover { background: #6d0a26 !important; background-color: #6d0a26 !important; }
+.email-button { background: transparent !important; background-color: transparent !important; color: #50031a !important; border: 1px solid #50031a; border-radius: 0 !important; box-shadow: none !important; padding: 11px 31px; display: inline-block; }
+.email-button:hover { background: rgba(80,3,26,.06) !important; }
+.contact-method-intro { text-align: left; }
+.apply-block + .apply-block { border-top: 1px solid #ddd2bf; margin-top: 26px; padding-top: 26px; }
+.apply-sub { font-family: 'Noto Serif JP', serif; font-size: 17px; color: #50031a; font-weight: 600; display: flex; align-items: center; gap: 10px; margin: 0 0 12px; text-align: left; }
+.apply-ic { color: #a8842c; display: inline-flex; flex: none; }
+.btn-form { display: inline-block; background: #50031a; color: #fff !important; text-decoration: none; padding: 12px 32px; font-size: 14.5px; letter-spacing: .06em; }
+.btn-form:hover { background: #6d0a26; }
+.email-contact { text-align: left; }
+@media screen and (max-width: 768px) { .btn-form { display: block; text-align: center; } }
+
 
 
 
