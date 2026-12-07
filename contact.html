@@ -1183,6 +1183,7 @@
               <div class="contact-intro">
                   <p>お問い合わせは、以下のフォームやメールで承っております。レッスンや演奏依頼などについて、お気軽にご連絡ください。</p>
               </div>
+              <p class="mail-jump"><a href="#email-content">メールでのお問い合わせはこちら</a></p>
 
           
               <!-- フォームタブのコンテンツ -->
@@ -1505,6 +1506,12 @@
 .contact .privacy-policy > div { align-items: center !important; }
 .contact .privacy-policy input[type="checkbox"] { margin-top: 0 !important; flex: none; }
 .contact .privacy-policy label { line-height: 1.6 !important; }
+.mail-jump { display: none; }
+@media screen and (max-width: 768px) {
+  .mail-jump { display: block; text-align: left !important; margin: 0 0 6px !important; }
+  .mail-jump a { color: #50031a !important; font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; }
+  #email-content { scroll-margin-top: 90px; }
+}
 body.contact-page { background: #faf7f2 !important; background-image: none !important; }
 .contact .form-section { background: transparent !important; background-color: transparent !important; border: none !important; box-shadow: none !important; }
 .contact .form-group input[type="checkbox"] { width: 16px !important; height: 16px !important; min-width: 16px !important; padding: 0 !important; border: none !important; background: transparent !important; box-shadow: none !important; flex: none !important; }
