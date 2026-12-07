@@ -38,7 +38,7 @@
     <!-- フォントの追加 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Montserrat:wght@500;600&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- パンくずリスト用の構造化データ -->
     <script type="application/ld+json">
@@ -478,6 +478,7 @@
             </div>
 
             <section class="privacy-policy">
+                <p class="privacy-sub">PRIVACY POLICY</p>
                 <h2 class="page-title">プライバシーポリシー</h2>
                 
                 <div class="privacy-section">
@@ -569,5 +570,24 @@
     </div>
     <script src="script.js"></script>
     <!-- デザイン改善用のスクリプト -->
+
+    <!-- 新デザイン上書き（最終・独立ブロック） -->
+    <style>
+        .privacy-policy { background: transparent !important; background-color: transparent !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; max-width: 800px !important; padding: 16px 24px 44px !important; font-family: 'Noto Sans JP', sans-serif; }
+        .privacy-sub { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .32em; color: #97897a; margin: 0 0 8px; text-align: left; }
+        .privacy-policy .page-title { font-family: 'Noto Serif JP', serif !important; font-size: 24px !important; letter-spacing: .14em; color: #50031a !important; text-align: left !important; border-bottom: none !important; padding-bottom: 0 !important; margin: 0 0 26px !important; font-weight: 600; position: relative; }
+        .privacy-policy .page-title::after { display: none !important; }
+        .privacy-section { border-top: 1px solid #e5ded2; padding-top: 26px; margin: 26px 0 0 !important; }
+        .privacy-section:first-of-type { border-top: none; padding-top: 0; margin-top: 0 !important; }
+        .privacy-section h3 { font-family: 'Noto Serif JP', serif; font-size: 17px !important; color: #50031a !important; font-weight: 600; border-left: none !important; padding-left: 0 !important; position: relative; padding-bottom: 9px; margin: 0 0 14px !important; }
+        .privacy-section h3::after { content: ''; position: absolute; left: 0; bottom: 0; width: 34px; border-bottom: 2px solid #c9a24d; }
+        .privacy-section p { font-size: 14.5px !important; line-height: 1.9 !important; color: #2b2320 !important; margin-bottom: 12px !important; }
+        .privacy-section ul { list-style: none; padding-left: 0 !important; margin-bottom: 12px !important; }
+        .privacy-section li { font-size: 14.5px; line-height: 1.85; padding: 2px 0 2px 20px; position: relative; }
+        .privacy-section li::before { content: '•'; position: absolute; left: 2px; top: .86em; transform: translateY(-50%); color: #a8842c; }
+        .privacy-section a { color: #50031a; }
+        .last-updated { margin-top: 34px; }
+        .last-updated p { font-size: 12.5px !important; color: #6d6156; text-align: left; }
+    </style>
 </body>
 </html>
