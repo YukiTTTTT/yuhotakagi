@@ -42,7 +42,7 @@
     <!-- フォントの追加 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Montserrat:wght@500;600&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- パンくずリスト用の構造化データ -->
     <script type="application/ld+json">
@@ -1178,15 +1178,12 @@
               </ol>
             </div>
             <section class="contact">
+              <p class="contact-sub">お問い合わせ</p>
               <h2 class="page-title">CONTACT</h2>
               <div class="contact-intro">
-                  <p>お問い合わせは、以下のフォームやメールで承っております。<br>レッスンや演奏依頼などについて、お気軽にご連絡ください。</p>
+                  <p>お問い合わせは、以下のフォームやメールで承っております。レッスンや演奏依頼などについて、お気軽にご連絡ください。</p>
               </div>
-              <!-- タブナビゲーション -->
-              <div class="contact-tabs">
-                <button id="form-tab" class="tab-button active">フォームでお問い合わせ</button>
-                <button id="email-tab" class="tab-button">メールでお問い合わせ</button>
-              </div>
+
           
               <!-- フォームタブのコンテンツ -->
               <div id="form-content" class="tab-content active">
@@ -1207,7 +1204,7 @@
                     </div>
                   </div>
                   
-                  <h3 class="form-title">お問い合わせフォーム</h3>
+                  <h3 class="form-title"><span class="sec-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>お問い合わせフォーム</h3>
                   
                   <div class="required-explanation">
                     <span class="required-mark">*</span> が付いている項目は必須項目です。
@@ -1383,9 +1380,9 @@
               </div>
           
               <!-- メールタブのコンテンツ -->
-              <div id="email-content" class="tab-content">
+              <div id="email-content" class="tab-content active">
                 <div class="email-contact">
-                  <h3 class="email-contact-title">メールでのお問い合わせ</h3>
+                  <h3 class="email-contact-title"><span class="sec-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>メールでのお問い合わせ</h3>
                   <p>以下のボタンからメールアプリを起動し、直接お問い合わせいただけます。</p>
                   
                   <div class="email-guidelines">
@@ -1475,5 +1472,36 @@
     <link rel="stylesheet" href="contact-form-enhanced.css">
     <script src="contact-form-enhanced.js"></script>
     <!-- デザイン改善用のスクリプト -->
-  </body>
+  
+    <!-- 新デザイン上書き（最終・独立ブロック） -->
+    <style>
+        .contact { background: transparent !important; background-color: transparent !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; max-width: 680px !important; padding: 16px 22px 44px !important; font-family: 'Noto Sans JP', sans-serif; }
+        .contact-sub { font-size: 12px; letter-spacing: .34em; color: #97897a; margin: 0 0 6px; text-align: left; }
+        .contact .page-title { font-family: 'Playfair Display', serif !important; font-size: 27px !important; letter-spacing: .22em; color: #50031a !important; text-align: left !important; border-bottom: none !important; padding-bottom: 0 !important; margin: 0 0 16px !important; font-weight: 600; }
+        .contact-intro p { line-height: 1.9; text-align: left; }
+        .form-title, .email-contact-title { font-family: 'Noto Serif JP', serif; font-size: 17px !important; color: #50031a !important; font-weight: 600; display: flex; align-items: center; gap: 10px; text-align: left; }
+        .sec-ic { color: #a8842c; display: inline-flex; flex: none; }
+        #email-content { border-top: 1px solid #ddd2bf; margin-top: 38px; padding-top: 8px; }
+        .step-number { background: #fff !important; border: 1px solid #c9a24d !important; color: #8f6f22 !important; box-shadow: none !important; font-family: 'Playfair Display', serif; }
+        .step.active .step-number { background: #50031a !important; border-color: #50031a !important; color: #fff !important; }
+        .step-label { color: #6d6156 !important; }
+        .step.active .step-label { color: #50031a !important; font-weight: 500; }
+        .form-steps::before { background: #ddd2bf !important; border-top: none !important; }
+        .form-group input, .form-group select, .form-group textarea { border: 1px solid #d8cfc0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 11px 12px !important; font-family: 'Noto Sans JP', sans-serif; background: #fff !important; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #50031a !important; outline: none; }
+        .btn-primary { background: #50031a !important; background-color: #50031a !important; color: #fff !important; border: 1px solid #50031a !important; border-radius: 0 !important; box-shadow: none !important; font-family: 'Noto Sans JP', sans-serif !important; transform: none !important; letter-spacing: .08em; }
+        .btn-primary:hover { background: #6d0a26 !important; background-color: #6d0a26 !important; transform: none !important; }
+        .btn-secondary { background: transparent !important; background-color: transparent !important; color: #50031a !important; border: 1px solid #50031a !important; border-radius: 0 !important; box-shadow: none !important; font-family: 'Noto Sans JP', sans-serif !important; transform: none !important; }
+        .email-guidelines { background: transparent !important; background-color: transparent !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; padding: 0 !important; }
+        .email-guidelines h4 { color: #50031a; font-size: 13.5px; font-weight: 500; margin-bottom: 6px; }
+        .email-guidelines ul { padding-left: 0; list-style: none; }
+        .email-guidelines li { font-size: 13.5px; line-height: 1.8; margin-bottom: 2px; }
+        .email-button { background: transparent !important; background-color: transparent !important; color: #50031a !important; border: 1px solid #50031a !important; border-radius: 0 !important; box-shadow: none !important; padding: 11px 31px !important; display: inline-block; text-decoration: none !important; font-family: 'Noto Sans JP', sans-serif !important; transform: none !important; }
+        .email-button:hover { background: rgba(80,3,26,.06) !important; transform: none !important; }
+        .contact-notes { background: transparent !important; background-color: transparent !important; border-radius: 0 !important; padding: 0 !important; }
+        .contact-notes p { font-size: 12.5px !important; color: #6d6156; margin-bottom: 4px !important; line-height: 1.8; }
+        .required-explanation { text-align: left; font-size: 13px !important; color: #6d6156; }
+        @media screen and (max-width: 768px) { .email-button { display: block; text-align: center; } }
+    </style>
+</body>
 </html>
