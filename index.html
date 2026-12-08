@@ -472,8 +472,8 @@
               /* ヒーロー写真の切れ方を安定させる：パララックス（fixed）をやめ、写真の上端を固定して下側だけが切れるようにする */
               .home-page .hero { background-attachment: scroll; background-position: 75% top; }
               /* 縦長写真への切り替えは「画面が縦向き」のときだけにする（横長の小さい画面で顔のアップにならないように） */
-              @media screen and (max-width: 1024px) and (orientation: portrait) { .home-page .hero { background-image: url('images/background4-mobile.png'); background-position: center top; } }
-              @media screen and (max-width: 1024px) and (orientation: landscape) { .home-page .hero { background-image: url('images/background2.png'); background-position: 75% top; } }
+              @media screen and (max-width: 1024px) and (orientation: portrait) { .home-page .hero { background-image: url('images/background4-mobile.jpg'); background-position: center top; } }
+              @media screen and (max-width: 1024px) and (orientation: landscape) { .home-page .hero { background-image: url('images/background2.jpg'); background-position: 75% top; } }
               /* フォント modernize（トップページのみ適用） */
               .page-loader { display: none !important; }
               .home-page { font-family: 'Noto Serif JP', serif; }
@@ -514,6 +514,8 @@
               .guide-body p { line-height: 1.9; margin: 0 0 12px; }
               .guide-link { color: #50031a; text-decoration: none; letter-spacing: .14em; font-size: .92em; border-bottom: 1px solid #50031a; padding-bottom: 2px; }
               .guide-link:hover { opacity: .7; }
+              .guide-link { position: relative; padding-right: 15px; }
+              .guide-link:not(.guide-link-kanaphil)::after { content: ''; position: absolute; right: 1px; top: 2px; width: 9px; border-top: 1px solid #50031a; transform: rotate(-38deg); transform-origin: right center; }
               .guide-crow { display: flex; gap: 18px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid #eee7db; }
               .guide-crow:last-child { border-bottom: none; }
               .guide-d { font-family: 'Montserrat', sans-serif; font-weight: 600; color: #50031a; letter-spacing: .05em; white-space: nowrap; font-size: .9em; }
@@ -548,7 +550,7 @@
                         <div class="guide-ja">プロフィール</div>
                         <p>愛知県名古屋市出身。12歳よりチェロを始める。ザルツブルク・モーツァルト国際室内楽コンクール、ベヒシュタイン室内楽コンクールで最高位受賞。</p>
                         <p>現在、神奈川フィルハーモニー管弦楽団次席チェロ奏者。室内楽にも力を入れており、カルテット・シュトゥルム、トリオ・アンダンティーノのメンバーとして活動するほか、石田組のコンサートツアーにも参加している。</p>
-                        <a class="guide-link" href="profile.html">プロフィール全文へ →</a>
+                        <a class="guide-link" href="profile.html">プロフィール全文へ</a>
                     </div>
                 </div>
                 <div class="guide-block">
@@ -557,7 +559,7 @@
                         <div class="guide-ja">ソロ・室内楽の公演予定</div>
                         <div id="guide-concert-list"></div>
                         <p id="guide-concert-empty" style="display: none;">次回の公演は決まり次第、こちらでお知らせします。</p>
-                        <p class="guide-links" id="guide-concert-more"><a class="guide-link" href="concerts.html">コンサート情報一覧へ →</a></p>
+                        <p class="guide-links" id="guide-concert-more"><a class="guide-link" href="concerts.html">コンサート情報一覧へ</a></p>
                         <p class="guide-links"><a class="guide-link guide-link-kanaphil" href="https://www.kanaphil.or.jp/concert/" target="_blank" rel="noopener noreferrer">神奈川フィルハーモニー管弦楽団の公演予定</a></p>
                     </div>
                 </div>
@@ -573,14 +575,14 @@
                             <tr><td>スタンダード（一般）</td><td>70分</td><td>7,000円（目安）</td></tr>
                             <tr><td>キッズ（小学生以下）</td><td>45分</td><td>4,500円（目安）</td></tr>
                         </table>
-                        <a class="guide-link" href="lesson.html">レッスンのご案内へ →</a>
+                        <a class="guide-link" href="lesson.html">レッスンのご案内へ</a>
                     </div>
                 </div>
                 <div class="guide-contact">
                     <div class="guide-en">CONTACT</div>
                     <div class="guide-ja">お問い合わせ</div>
                     <p>レッスンや演奏のご依頼など、お気軽にご連絡ください。</p>
-                    <a class="guide-link" href="contact.html">お問い合わせフォームへ →</a>
+                    <a class="guide-link" href="contact.html">お問い合わせフォームへ</a>
                 </div>
             </section>          
     </main>
