@@ -517,6 +517,8 @@
               .guide-link { position: relative; padding-right: 15px; }
               .guide-link::after { content: ''; position: absolute; right: 0; bottom: -1px; width: 9px; border-top: 1px solid #50031a; transform-origin: right center; transform: rotate(45deg); }
               .guide-link-kanaphil::after { border-top-color: #c9a24d; }
+              .kana-short { display: none; }
+              @media (max-width: 640px) { .kana-full { display: none; } .kana-short { display: inline; } }
               .guide-crow { display: flex; gap: 18px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid #eee7db; }
               .guide-crow:last-child { border-bottom: none; }
               .guide-d { font-family: 'Montserrat', sans-serif; font-weight: 600; color: #50031a; letter-spacing: .05em; white-space: nowrap; font-size: .9em; }
@@ -561,7 +563,7 @@
                         <div id="guide-concert-list"></div>
                         <p id="guide-concert-empty" style="display: none;">次回の公演は決まり次第、こちらでお知らせします。</p>
                         <p class="guide-links" id="guide-concert-more"><a class="guide-link" href="concerts.html">コンサート情報一覧へ</a></p>
-                        <p class="guide-links"><a class="guide-link guide-link-kanaphil" href="https://www.kanaphil.or.jp/concert/" target="_blank" rel="noopener noreferrer">神奈川フィルハーモニー管弦楽団の公演予定</a></p>
+                        <p class="guide-links"><a class="guide-link guide-link-kanaphil" href="https://www.kanaphil.or.jp/concert/" target="_blank" rel="noopener noreferrer"><span class="kana-full">神奈川フィルハーモニー管弦楽団の公演予定</span><span class="kana-short">神奈川フィルの公演予定</span></a></p>
                     </div>
                 </div>
                 <div class="guide-block">
