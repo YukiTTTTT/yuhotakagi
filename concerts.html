@@ -857,6 +857,7 @@ body.concerts-page .concert-info a[data-lightbox] img { width: 218px; height: au
 body.concerts-page .concert-info img:hover { transform: none; }
 body.concerts-page .concert-info h3 { font-family: 'Noto Serif JP', serif; font-size: 21px; line-height: 1.55; font-weight: 600; color: #2e2a25; margin: 0 0 12px; text-align: left !important; }
 body.concerts-page .concert-info p { font-size: 15px; line-height: 1.9; margin: 3px 0; }
+body.concerts-page .info-label { color: #50031a; font-weight: 700; }
 body.concerts-page .map-link { color: #8f6f22; font-size: 13px; margin-left: 10px; text-decoration: none; border-bottom: 1px solid #c9a24d; padding-bottom: 1px; }
 body.concerts-page details.program { margin-top: 16px; border: 1px solid #e4ddd2; max-width: 560px; }
 body.concerts-page details.program summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; font-size: 14.5px; font-weight: 600; color: #50031a; letter-spacing: .1em; background: #faf7f2; padding: 10px 14px; }
@@ -896,6 +897,17 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!info) return;
     // 会場の横に地図リンク
     info.querySelectorAll('p').forEach(function (p) {
+      var first = p.firstChild;
+      if (first && first.nodeType === 3) {
+        var m = first.textContent.match(/^([^：]{1,6}：)/);
+        if (m) {
+          var span = document.createElement('span');
+          span.className = 'info-label';
+          span.textContent = m[1];
+          first.textContent = first.textContent.slice(m[1].length);
+          p.insertBefore(span, first);
+        }
+      }
       if (p.textContent.indexOf('会場：') === 0) {
         var venue = p.textContent.replace('会場：', '').trim();
         if (venue) {
