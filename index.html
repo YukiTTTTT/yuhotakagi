@@ -515,7 +515,8 @@
               .guide-link { color: #50031a; text-decoration: none; letter-spacing: .14em; font-size: .92em; border-bottom: 1px solid #50031a; padding-bottom: 2px; }
               .guide-link:hover { opacity: .7; }
               .guide-link { position: relative; padding-right: 15px; }
-              .guide-link:not(.guide-link-kanaphil)::after { content: ''; position: absolute; right: 1px; top: 2px; width: 9px; border-top: 1px solid #50031a; transform: rotate(-38deg); transform-origin: right center; }
+              .guide-link::after { content: ''; position: absolute; right: 0; bottom: -1px; width: 9px; border-top: 1px solid #50031a; transform-origin: right center; transform: rotate(45deg); }
+              .guide-link-kanaphil::after { border-top-color: #c9a24d; }
               .guide-crow { display: flex; gap: 18px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid #eee7db; }
               .guide-crow:last-child { border-bottom: none; }
               .guide-d { font-family: 'Montserrat', sans-serif; font-weight: 600; color: #50031a; letter-spacing: .05em; white-space: nowrap; font-size: .9em; }
