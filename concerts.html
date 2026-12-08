@@ -931,7 +931,8 @@ body.concerts-page .concert-item { position: relative; display: block; backgroun
 body.concerts-page .concert-item:hover { transform: none !important; box-shadow: none !important; }
 body.concerts-page .concert-date { display: block; background: transparent; width: auto; padding: 0; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: .04em; color: #50031a; text-align: left; margin: 2px 0 8px; }
 body.concerts-page .concert-date::before { display: none; }
-body.concerts-page .concert-info { width: 100%; padding: 0; min-height: 250px; text-align: left; }
+body.concerts-page .concert-date::after { content: var(--dow, ''); font-size: 15px; margin-left: 8px; }
+body.concerts-page .concert-info { position: static; width: 100%; padding: 0; min-height: 250px; text-align: left; }
 body.concerts-page .concert-info a[data-lightbox] { position: absolute; left: 26px; top: 26px; float: none; margin: 0; }
 body.concerts-page .concert-info a[data-lightbox] img { width: 190px; height: 250px; max-width: none; object-fit: contain; background: #f3efe8; padding: 6px; float: none; margin: 0; border-radius: 0; }
 body.concerts-page .concert-info img:hover { transform: none; }
@@ -948,5 +949,15 @@ body.concerts-page .calendar-button { border-radius: 0; font-family: 'Noto Sans 
   body.concerts-page .concert-info h3 { font-size: 19px; }
 }
 </style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var dow = ['日', '月', '火', '水', '木', '金', '土'];
+  document.querySelectorAll('.concert-date').forEach(function (el) {
+    var d = new Date(el.textContent.trim());
+    if (!isNaN(d)) el.style.setProperty('--dow', "'（" + dow[d.getDay()] + "）'");
+  });
+});
+</script>
 </body>
 </html>
