@@ -486,9 +486,11 @@
               /* Next Concert：コンサートページと同じ書式＋淡い帯で少し目立たせる（2026-12-11） */
               .next-concert-band { background: #f3efe8; }
               .next-concert { max-width: 840px; margin: 0 auto; padding: 44px 20px 52px; text-align: left; }
-              .next-concert-title { text-align: left; color: #50031a; font-size: 24px; letter-spacing: .22em; margin: 0; font-weight: 600; }
-              .next-concert-title span { display: block; font-family: 'Noto Serif JP', serif; font-size: 12px; letter-spacing: .32em; color: #97897a; margin: 4px 0 26px; font-weight: 400; }
-              .next-concert .concert-item { position: relative; padding: 6px 0 0 268px !important; margin: 0 !important; background: transparent !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; cursor: default; text-align: left; box-sizing: border-box; }
+              .next-concert-title { text-align: left !important; color: #50031a; font-size: 24px; letter-spacing: .22em; margin: 0; padding-bottom: 0; font-weight: 600; }
+              .next-concert-title::after { display: none; }
+              .next-concert-title span { display: block; text-align: left; font-family: 'Noto Serif JP', serif; font-size: 12px; letter-spacing: .32em; color: #97897a; margin: 4px 0 26px; font-weight: 400; }
+              .next-concert .concert-item { position: relative; display: block !important; width: auto !important; max-width: none; overflow: visible; padding: 6px 0 0 268px !important; margin: 0 !important; background: transparent !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; cursor: default; text-align: left; box-sizing: border-box; }
+              .next-concert .concert-item:hover { transform: none !important; box-shadow: none !important; }
               .next-concert .concert-date { position: relative; display: block; background: transparent; width: auto; padding: 0 0 10px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: .02em; color: #50031a; text-align: left; margin: 0 0 12px; }
               .next-concert .concert-date::before { content: ''; position: absolute; left: 0; bottom: 0; width: 34px; height: 0; border-top: 2px solid #c9a24d; background: none; transform: none; }
               .next-concert .concert-date::after { content: var(--dow, ''); font-size: 15px; margin-left: 4px; }
@@ -516,7 +518,7 @@
               .next-concert .calendar-button { background: transparent !important; color: #50031a !important; border: none; border-bottom: 1px solid #50031a; border-radius: 0; box-shadow: none !important; padding: 2px 0; font-family: 'Noto Serif JP', serif; font-size: 14px; letter-spacing: .05em; width: auto; }
               .next-concert .calendar-button svg { width: 15px; height: 15px; fill: #50031a; vertical-align: -2px; margin-right: 5px; }
               .next-all-link { margin-top: 24px; font-size: 15px; text-align: left; }
-              .next-all-link a { color: #8f6f22; text-decoration: none; border-bottom: 1px solid #c9a24d; padding-bottom: 2px; }
+              .next-all-link .guide-link { font-size: 15px; }
               @media screen and (max-width: 768px) {
                 .next-concert { padding: 36px 20px 44px; }
                 .next-concert .concert-item { padding: 0 !important; }
@@ -536,7 +538,7 @@
                 <h2 class="next-concert-title">Next Concert<span>次の公演</span></h2>
                 <div id="next-concert-slot"></div>
                 <p id="next-concert-empty" style="display: none; color: #666; padding: 12px 0 4px;">次回の公演は決まり次第、こちらでお知らせします。</p>
-                <p class="next-all-link"><a href="concerts.html">すべての公演を見る</a></p>
+                <p class="next-all-link"><a class="guide-link" href="concerts.html">すべての公演を見る</a></p>
             </section>
             </div>
             <!-- ▲ Next Concert（ここまで） ▲ -->
@@ -769,7 +771,6 @@
     });
 </script>
 <script src="concert-modal.js"></script>
-<script src="modal-enhancements.js"></script>
 
 <script>
 (function () {
