@@ -278,3 +278,10 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+// フッターの年号を自動表示（2026-12-11）
+document.addEventListener('DOMContentLoaded', function () {
+    var el = document.querySelector('.footer-copyright p');
+    if (el) {
+        el.textContent = el.textContent.replace(/©\s*\d{4}/, '© ' + new Date().getFullYear());
+    }
+});
