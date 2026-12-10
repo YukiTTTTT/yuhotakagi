@@ -1135,7 +1135,62 @@
       <link rel="stylesheet" href="mobile-fixes.css">
       <!-- モーダル機能強化用JavaScript -->
       <script src="modal-enhancements.js"></script>
-  </head>
+      <style>
+        .contact { background: transparent !important; background-color: transparent !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; max-width: 680px !important; padding: 16px 22px 44px !important; font-family: 'Noto Sans JP', sans-serif; }
+        .contact-sub { font-size: 12px; letter-spacing: .32em; color: #97897a; margin: 0 0 16px; text-align: left; }
+        .contact .page-title { font-family: 'Playfair Display', serif !important; font-size: 24px !important; letter-spacing: .22em; color: #50031a !important; text-align: left !important; border-bottom: none !important; padding-bottom: 0 !important; margin: 0 0 4px !important; font-weight: 600; }
+        .contact-intro p { line-height: 1.9; text-align: left; }
+        .form-title, .email-contact-title { font-family: 'Noto Serif JP', serif; font-size: 17px !important; color: #50031a !important; font-weight: 600; display: flex; align-items: center; gap: 10px; text-align: left; }
+        .sec-ic { color: #a8842c; display: inline-flex; flex: none; }
+        #email-content { border-top: 1px solid #ddd2bf; margin-top: 38px; padding-top: 8px; }
+        .step-number { background: #fff !important; border: 1px solid #c9a24d !important; color: #8f6f22 !important; box-shadow: none !important; font-family: 'Playfair Display', serif; }
+        .step.active .step-number { background: #50031a !important; border-color: #50031a !important; color: #fff !important; }
+        .step-label { color: #6d6156 !important; }
+        .step.active .step-label { color: #50031a !important; font-weight: 500; }
+        .form-steps::before { background: #ddd2bf !important; border-top: none !important; }
+        .form-group input, .form-group select, .form-group textarea { border: 1px solid #d8cfc0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 11px 12px !important; font-family: 'Noto Sans JP', sans-serif; background: #fff !important; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #50031a !important; outline: none; }
+        .btn-primary { background: #50031a !important; background-color: #50031a !important; color: #fff !important; border: 1px solid #50031a !important; border-radius: 0 !important; box-shadow: none !important; font-family: 'Noto Sans JP', sans-serif !important; transform: none !important; letter-spacing: .08em; }
+        .btn-primary:hover { background: #6d0a26 !important; background-color: #6d0a26 !important; transform: none !important; }
+        .btn-secondary { background: transparent !important; background-color: transparent !important; color: #50031a !important; border: 1px solid #50031a !important; border-radius: 0 !important; box-shadow: none !important; font-family: 'Noto Sans JP', sans-serif !important; transform: none !important; }
+        .email-guidelines { background: transparent !important; background-color: transparent !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; padding: 0 !important; }
+        .email-guidelines h4 { color: #50031a; font-size: 13.5px; font-weight: 500; margin-bottom: 6px; }
+        .email-guidelines ul { padding-left: 0; list-style: none; }
+        .email-guidelines li { font-size: 13.5px; line-height: 1.8; margin-bottom: 2px; }
+        .email-button { background: transparent !important; background-color: transparent !important; color: #50031a !important; border: 1px solid #50031a !important; border-radius: 0 !important; box-shadow: none !important; padding: 11px 31px !important; display: inline-block; text-decoration: none !important; font-family: 'Noto Sans JP', sans-serif !important; transform: none !important; }
+        .email-button:hover { background: rgba(80,3,26,.06) !important; transform: none !important; }
+        .contact-notes { background: transparent !important; background-color: transparent !important; border-radius: 0 !important; padding: 0 !important; }
+        .contact-notes p { font-size: 12.5px !important; color: #6d6156; margin-bottom: 4px !important; line-height: 1.8; }
+        .required-explanation { text-align: left; font-size: 13px !important; color: #6d6156; }
+        .contact p { font-size: 14.5px; }
+.contact .privacy-policy > div { align-items: center !important; }
+.contact .privacy-policy input[type="checkbox"] { margin-top: 0 !important; flex: none; }
+.contact .privacy-policy label { line-height: 1.6 !important; }
+.mail-jump { display: none; }
+@media screen and (max-width: 768px) {
+  .mail-jump { display: block; text-align: left !important; margin: 0 0 6px !important; }
+  .mail-jump a { color: #50031a !important; font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; }
+  #email-content { scroll-margin-top: 90px; }
+}
+body.contact-page { background: #faf7f2 !important; background-image: none !important; }
+.contact .form-section { background: transparent !important; background-color: transparent !important; border: none !important; box-shadow: none !important; }
+.contact .form-group input[type="checkbox"] { width: 16px !important; height: 16px !important; min-width: 16px !important; padding: 0 !important; border: none !important; background: transparent !important; box-shadow: none !important; flex: none !important; }
+.contact .privacy-policy > div { justify-content: flex-start !important; }
+.contact .privacy-policy label { flex: 1; min-width: 0; }
+.form-title::after, .form-title::before, .email-contact-title::after, .email-contact-title::before { display: none !important; }
+#form-complete-section .form-title { justify-content: center; text-align: center; }
+.required-explanation { background: transparent !important; background-color: transparent !important; border: none !important; border-left: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+.contact-intro { max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; text-align: left !important; }
+.contact p.contact-sub { margin-left: 0 !important; padding-left: 0 !important; }
+.contact .page-title::after { display: none !important; }
+.contact p.contact-sub { text-align: left !important; }
+.contact .form-group.privacy-policy { background: transparent !important; background-color: transparent !important; box-shadow: none !important; border-radius: 0 !important; }
+.contact .email-contact { background: transparent !important; background-color: transparent !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; padding: 0 !important; max-width: none !important; margin: 0 !important; text-align: left !important; }
+.contact .email-contact p { text-align: left !important; }
+.contact .contact-notes { border-left: none !important; box-shadow: none !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }
+@media screen and (max-width: 768px) { .email-button { display: block; text-align: center; } }
+    </style>
+</head>
   <body class="contact-page">
     <!-- スキップリンク（アクセシビリティ向上） -->
     <a href="#main-content" class="skip-to-content">メインコンテンツへスキップ</a>
@@ -1475,60 +1530,5 @@
     <!-- デザイン改善用のスクリプト -->
   
     <!-- 新デザイン上書き（最終・独立ブロック） -->
-    <style>
-        .contact { background: transparent !important; background-color: transparent !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; max-width: 680px !important; padding: 16px 22px 44px !important; font-family: 'Noto Sans JP', sans-serif; }
-        .contact-sub { font-size: 12px; letter-spacing: .32em; color: #97897a; margin: 0 0 16px; text-align: left; }
-        .contact .page-title { font-family: 'Playfair Display', serif !important; font-size: 24px !important; letter-spacing: .22em; color: #50031a !important; text-align: left !important; border-bottom: none !important; padding-bottom: 0 !important; margin: 0 0 4px !important; font-weight: 600; }
-        .contact-intro p { line-height: 1.9; text-align: left; }
-        .form-title, .email-contact-title { font-family: 'Noto Serif JP', serif; font-size: 17px !important; color: #50031a !important; font-weight: 600; display: flex; align-items: center; gap: 10px; text-align: left; }
-        .sec-ic { color: #a8842c; display: inline-flex; flex: none; }
-        #email-content { border-top: 1px solid #ddd2bf; margin-top: 38px; padding-top: 8px; }
-        .step-number { background: #fff !important; border: 1px solid #c9a24d !important; color: #8f6f22 !important; box-shadow: none !important; font-family: 'Playfair Display', serif; }
-        .step.active .step-number { background: #50031a !important; border-color: #50031a !important; color: #fff !important; }
-        .step-label { color: #6d6156 !important; }
-        .step.active .step-label { color: #50031a !important; font-weight: 500; }
-        .form-steps::before { background: #ddd2bf !important; border-top: none !important; }
-        .form-group input, .form-group select, .form-group textarea { border: 1px solid #d8cfc0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 11px 12px !important; font-family: 'Noto Sans JP', sans-serif; background: #fff !important; }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #50031a !important; outline: none; }
-        .btn-primary { background: #50031a !important; background-color: #50031a !important; color: #fff !important; border: 1px solid #50031a !important; border-radius: 0 !important; box-shadow: none !important; font-family: 'Noto Sans JP', sans-serif !important; transform: none !important; letter-spacing: .08em; }
-        .btn-primary:hover { background: #6d0a26 !important; background-color: #6d0a26 !important; transform: none !important; }
-        .btn-secondary { background: transparent !important; background-color: transparent !important; color: #50031a !important; border: 1px solid #50031a !important; border-radius: 0 !important; box-shadow: none !important; font-family: 'Noto Sans JP', sans-serif !important; transform: none !important; }
-        .email-guidelines { background: transparent !important; background-color: transparent !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; padding: 0 !important; }
-        .email-guidelines h4 { color: #50031a; font-size: 13.5px; font-weight: 500; margin-bottom: 6px; }
-        .email-guidelines ul { padding-left: 0; list-style: none; }
-        .email-guidelines li { font-size: 13.5px; line-height: 1.8; margin-bottom: 2px; }
-        .email-button { background: transparent !important; background-color: transparent !important; color: #50031a !important; border: 1px solid #50031a !important; border-radius: 0 !important; box-shadow: none !important; padding: 11px 31px !important; display: inline-block; text-decoration: none !important; font-family: 'Noto Sans JP', sans-serif !important; transform: none !important; }
-        .email-button:hover { background: rgba(80,3,26,.06) !important; transform: none !important; }
-        .contact-notes { background: transparent !important; background-color: transparent !important; border-radius: 0 !important; padding: 0 !important; }
-        .contact-notes p { font-size: 12.5px !important; color: #6d6156; margin-bottom: 4px !important; line-height: 1.8; }
-        .required-explanation { text-align: left; font-size: 13px !important; color: #6d6156; }
-        .contact p { font-size: 14.5px; }
-.contact .privacy-policy > div { align-items: center !important; }
-.contact .privacy-policy input[type="checkbox"] { margin-top: 0 !important; flex: none; }
-.contact .privacy-policy label { line-height: 1.6 !important; }
-.mail-jump { display: none; }
-@media screen and (max-width: 768px) {
-  .mail-jump { display: block; text-align: left !important; margin: 0 0 6px !important; }
-  .mail-jump a { color: #50031a !important; font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; }
-  #email-content { scroll-margin-top: 90px; }
-}
-body.contact-page { background: #faf7f2 !important; background-image: none !important; }
-.contact .form-section { background: transparent !important; background-color: transparent !important; border: none !important; box-shadow: none !important; }
-.contact .form-group input[type="checkbox"] { width: 16px !important; height: 16px !important; min-width: 16px !important; padding: 0 !important; border: none !important; background: transparent !important; box-shadow: none !important; flex: none !important; }
-.contact .privacy-policy > div { justify-content: flex-start !important; }
-.contact .privacy-policy label { flex: 1; min-width: 0; }
-.form-title::after, .form-title::before, .email-contact-title::after, .email-contact-title::before { display: none !important; }
-#form-complete-section .form-title { justify-content: center; text-align: center; }
-.required-explanation { background: transparent !important; background-color: transparent !important; border: none !important; border-left: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
-.contact-intro { max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; text-align: left !important; }
-.contact p.contact-sub { margin-left: 0 !important; padding-left: 0 !important; }
-.contact .page-title::after { display: none !important; }
-.contact p.contact-sub { text-align: left !important; }
-.contact .form-group.privacy-policy { background: transparent !important; background-color: transparent !important; box-shadow: none !important; border-radius: 0 !important; }
-.contact .email-contact { background: transparent !important; background-color: transparent !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; padding: 0 !important; max-width: none !important; margin: 0 !important; text-align: left !important; }
-.contact .email-contact p { text-align: left !important; }
-.contact .contact-notes { border-left: none !important; box-shadow: none !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }
-@media screen and (max-width: 768px) { .email-button { display: block; text-align: center; } }
-    </style>
 </body>
 </html>

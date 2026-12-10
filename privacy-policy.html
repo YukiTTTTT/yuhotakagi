@@ -433,6 +433,23 @@
     <link rel="stylesheet" href="design-enhancements.css">
     <link rel="stylesheet" href="color-scheme.css">
     <link rel="stylesheet" href="enhanced-button-styles.css">
+    <style>
+        .privacy-policy { background: transparent !important; background-color: transparent !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; max-width: 800px !important; padding: 16px 24px 44px !important; font-family: 'Noto Sans JP', sans-serif; }
+        .privacy-sub { font-size: 12px; letter-spacing: .32em; color: #97897a; margin: 0 0 22px; text-align: left; }
+        .privacy-policy .page-title { font-family: 'Playfair Display', serif !important; font-size: 24px !important; letter-spacing: .22em; color: #50031a !important; text-align: left !important; border-bottom: none !important; padding-bottom: 0 !important; margin: 0 0 4px !important; font-weight: 600; position: relative; }
+        .privacy-policy .page-title::after { display: none !important; }
+        .privacy-section { border-top: 1px solid #e5ded2; padding-top: 26px; margin: 26px 0 0 !important; }
+        .privacy-section:first-of-type { border-top: none; padding-top: 0; margin-top: 0 !important; }
+        .privacy-section h3 { font-family: 'Noto Serif JP', serif; font-size: 17px !important; color: #50031a !important; font-weight: 600; border-left: none !important; padding-left: 0 !important; position: relative; padding-bottom: 9px; margin: 0 0 14px !important; }
+        .privacy-section h3::after { content: ''; position: absolute; left: 0; bottom: 0; width: 34px; border-bottom: 2px solid #c9a24d; }
+        .privacy-section p { font-size: 14.5px !important; line-height: 1.9 !important; color: #2b2320 !important; margin-bottom: 12px !important; }
+        .privacy-section ul { list-style: none; padding-left: 0 !important; margin-bottom: 12px !important; }
+        .privacy-section li { font-size: 14.5px; line-height: 1.85; padding: 2px 0 2px 20px; position: relative; }
+        .privacy-section li::before { content: '•'; position: absolute; left: 2px; top: .86em; transform: translateY(-50%); color: #a8842c; }
+        .privacy-section a { color: #50031a; }
+        .last-updated { margin-top: 34px; }
+        .last-updated p { font-size: 12.5px !important; color: #6d6156; text-align: left; }
+    </style>
 </head>
 <body>
     <!-- スキップリンク（アクセシビリティ向上） -->
@@ -572,22 +589,5 @@
     <!-- デザイン改善用のスクリプト -->
 
     <!-- 新デザイン上書き（最終・独立ブロック） -->
-    <style>
-        .privacy-policy { background: transparent !important; background-color: transparent !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; max-width: 800px !important; padding: 16px 24px 44px !important; font-family: 'Noto Sans JP', sans-serif; }
-        .privacy-sub { font-size: 12px; letter-spacing: .32em; color: #97897a; margin: 0 0 22px; text-align: left; }
-        .privacy-policy .page-title { font-family: 'Playfair Display', serif !important; font-size: 24px !important; letter-spacing: .22em; color: #50031a !important; text-align: left !important; border-bottom: none !important; padding-bottom: 0 !important; margin: 0 0 4px !important; font-weight: 600; position: relative; }
-        .privacy-policy .page-title::after { display: none !important; }
-        .privacy-section { border-top: 1px solid #e5ded2; padding-top: 26px; margin: 26px 0 0 !important; }
-        .privacy-section:first-of-type { border-top: none; padding-top: 0; margin-top: 0 !important; }
-        .privacy-section h3 { font-family: 'Noto Serif JP', serif; font-size: 17px !important; color: #50031a !important; font-weight: 600; border-left: none !important; padding-left: 0 !important; position: relative; padding-bottom: 9px; margin: 0 0 14px !important; }
-        .privacy-section h3::after { content: ''; position: absolute; left: 0; bottom: 0; width: 34px; border-bottom: 2px solid #c9a24d; }
-        .privacy-section p { font-size: 14.5px !important; line-height: 1.9 !important; color: #2b2320 !important; margin-bottom: 12px !important; }
-        .privacy-section ul { list-style: none; padding-left: 0 !important; margin-bottom: 12px !important; }
-        .privacy-section li { font-size: 14.5px; line-height: 1.85; padding: 2px 0 2px 20px; position: relative; }
-        .privacy-section li::before { content: '•'; position: absolute; left: 2px; top: .86em; transform: translateY(-50%); color: #a8842c; }
-        .privacy-section a { color: #50031a; }
-        .last-updated { margin-top: 34px; }
-        .last-updated p { font-size: 12.5px !important; color: #6d6156; text-align: left; }
-    </style>
 </body>
 </html>

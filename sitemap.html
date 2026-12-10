@@ -520,6 +520,28 @@
     <link rel="stylesheet" href="design-enhancements.css">
     <link rel="stylesheet" href="color-scheme.css">
     <link rel="stylesheet" href="enhanced-button-styles.css">
+<style>
+/* サイトマップ：下層ページの書式に統一（2026-12-11） */
+body { background: #faf7f2 !important; background-image: none !important; }
+.sitemap { max-width: 840px; margin: 0 auto; padding: 10px 20px 64px; text-align: left; box-sizing: border-box; background: transparent; box-shadow: none; border-radius: 0; }
+.sitemap .page-title { display: block; font-family: 'Playfair Display', 'Noto Serif JP', serif; font-size: 24px; letter-spacing: .22em; color: #50031a; font-weight: 600; text-align: left !important; border-bottom: none; margin: 0 0 4px; padding-bottom: 0; }
+.sitemap .page-title::after { display: none !important; }
+.sitemap .page-title-sub { display: block; font-family: 'Noto Serif JP', serif; font-size: 12px; letter-spacing: .32em; color: #97897a; font-weight: 400; margin-top: 4px; }
+.sitemap-intro { font-family: 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.9; color: #33302b; margin: 18px 0 8px; text-align: left; max-width: none; }
+.sitemap-list { margin-top: 10px; }
+.sitemap-row { display: flex; gap: 24px; align-items: baseline; padding: 16px 2px; border-bottom: 1px solid #e4ddd2; text-decoration: none; }
+.sitemap-list .sitemap-row:first-child { border-top: 1px solid #e4ddd2; }
+.sitemap-name { flex: 0 0 220px; font-family: 'Playfair Display', 'Noto Serif JP', serif; font-size: 16px; letter-spacing: .1em; color: #50031a; font-weight: 600; position: relative; }
+.sitemap-desc { font-family: 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.8; color: #55504a; }
+.sitemap-row:hover .sitemap-name { text-decoration: underline; text-underline-offset: 4px; }
+.sitemap-subhead { font-family: 'Noto Serif JP', serif; font-size: 17px; color: #50031a; font-weight: 600; margin: 40px 0 4px; padding-bottom: 8px; position: relative; text-align: left; }
+.sitemap-subhead::after { content: ''; position: absolute; left: 0; bottom: 0; width: 34px; border-top: 2px solid #c9a24d; }
+@media screen and (max-width: 768px) {
+  .sitemap { margin: 0 auto; padding: 10px 20px 56px; }
+  .sitemap-row { flex-direction: column; gap: 2px; }
+  .sitemap-name { flex: none; }
+}
+</style>
 </head>
 <body>
     <!-- スキップリンク（アクセシビリティ向上） -->
@@ -633,27 +655,5 @@
     </div>
     <script src="script.js"></script>
     <!-- デザイン改善用のスクリプト -->
-<style>
-/* サイトマップ：下層ページの書式に統一（2026-12-11） */
-body { background: #faf7f2 !important; background-image: none !important; }
-.sitemap { max-width: 840px; margin: 0 auto; padding: 10px 20px 64px; text-align: left; box-sizing: border-box; background: transparent; box-shadow: none; border-radius: 0; }
-.sitemap .page-title { display: block; font-family: 'Playfair Display', 'Noto Serif JP', serif; font-size: 24px; letter-spacing: .22em; color: #50031a; font-weight: 600; text-align: left !important; border-bottom: none; margin: 0 0 4px; padding-bottom: 0; }
-.sitemap .page-title::after { display: none !important; }
-.sitemap .page-title-sub { display: block; font-family: 'Noto Serif JP', serif; font-size: 12px; letter-spacing: .32em; color: #97897a; font-weight: 400; margin-top: 4px; }
-.sitemap-intro { font-family: 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.9; color: #33302b; margin: 18px 0 8px; text-align: left; max-width: none; }
-.sitemap-list { margin-top: 10px; }
-.sitemap-row { display: flex; gap: 24px; align-items: baseline; padding: 16px 2px; border-bottom: 1px solid #e4ddd2; text-decoration: none; }
-.sitemap-list .sitemap-row:first-child { border-top: 1px solid #e4ddd2; }
-.sitemap-name { flex: 0 0 220px; font-family: 'Playfair Display', 'Noto Serif JP', serif; font-size: 16px; letter-spacing: .1em; color: #50031a; font-weight: 600; position: relative; }
-.sitemap-desc { font-family: 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.8; color: #55504a; }
-.sitemap-row:hover .sitemap-name { text-decoration: underline; text-underline-offset: 4px; }
-.sitemap-subhead { font-family: 'Noto Serif JP', serif; font-size: 17px; color: #50031a; font-weight: 600; margin: 40px 0 4px; padding-bottom: 8px; position: relative; text-align: left; }
-.sitemap-subhead::after { content: ''; position: absolute; left: 0; bottom: 0; width: 34px; border-top: 2px solid #c9a24d; }
-@media screen and (max-width: 768px) {
-  .sitemap { margin: 0 auto; padding: 10px 20px 56px; }
-  .sitemap-row { flex-direction: column; gap: 2px; }
-  .sitemap-name { flex: none; }
-}
-</style>
 </body>
 </html>

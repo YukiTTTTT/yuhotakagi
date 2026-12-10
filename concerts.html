@@ -683,6 +683,76 @@
     .concert-item.is-past .concert-info img { filter: grayscale(40%); }
     .concert-item.is-past .calendar-button { display: none !important; }
 </style>
+<style>
+/* ===== コンサートページ新デザイン上書き（もち案・独立ブロック） ===== */
+body.concerts-page { background: #faf7f2 !important; background-image: none !important; }
+body.concerts-page .concerts { max-width: 840px; }
+body.concerts-page .concerts { max-width: 1000px; margin: 0 auto; padding: 34px 20px 56px; text-align: left; }
+body.concerts-page .page-title { display: block; font-family: 'Playfair Display', 'Noto Serif JP', serif; font-size: 24px; letter-spacing: .22em; color: #50031a; font-weight: 600; text-align: left !important; border-bottom: none; margin: 0 0 4px; padding-bottom: 0; }
+body.concerts-page .page-title::after { display: none !important; }
+body.concerts-page .page-sub { font-family: 'Noto Sans JP', sans-serif; font-size: 12px; letter-spacing: .32em; color: #97897a; margin: 0 0 26px; text-align: left; }
+
+/* カナフィル：トップと同じ羽根つきテキストリンク */
+body.concerts-page .kanaphil-link-wrap { text-align: left; }
+body.concerts-page .kanaphil-link-wrap a { position: relative; display: inline-block; background: transparent !important; border: none !important; border-bottom: 1px solid #c9a24d !important; border-radius: 0 !important; padding: 0 17px 2px 0 !important; font-size: 15px !important; letter-spacing: .06em; color: #8f6f22; text-decoration: none; }
+body.concerts-page .kanaphil-link-wrap a::after { content: ''; position: absolute; right: 0; bottom: -1px; width: 11px; border-top: 1px solid #c9a24d; transform-origin: right center; transform: rotate(45deg); }
+
+/* フィルター・並び替え */
+body.concerts-page .concert-filters { justify-content: flex-start; gap: 10px; margin-bottom: 12px; }
+body.concerts-page .filter-button { font-family: 'Noto Serif JP', serif; font-size: 14px; background: transparent; border: 1px solid #d8cfc0; border-radius: 0; color: #7d7466; padding: 8px 18px; }
+body.concerts-page .filter-button.active { background: transparent; border-color: #50031a; color: #50031a; font-weight: 700; }
+body.concerts-page .filter-button:hover:not(.active) { background: transparent; border-color: #a8842c; color: #50031a; }
+body.concerts-page .sort-controls { text-align: left; font-size: 13.5px; color: #7d7466; margin-bottom: 6px; }
+body.concerts-page .sort-button { font-family: 'Noto Serif JP', serif; font-size: 13.5px; background: none; border: none; border-radius: 0; color: #7d7466; cursor: pointer; padding: 2px 6px; }
+body.concerts-page .sort-button.active { color: #50031a; font-weight: 700; background: transparent; }
+body.concerts-page .sort-button:hover { color: #50031a; }
+
+/* 公演：箱なし・罫線区切り */
+body.concerts-page .concerts-container { color: #33302b; }
+body.concerts-page .concert-item { box-sizing: border-box; position: relative; display: block; background: transparent !important; box-shadow: none !important; border: none; border-bottom: 1px solid #e4ddd2; border-radius: 0 !important; width: 100%; max-width: none; margin: 0; padding: 30px 0 30px 243px; overflow: visible; cursor: default; }
+body.concerts-page .concerts-container .concert-item:first-child { border-top: 1px solid #e4ddd2; }
+body.concerts-page .concert-item:hover { transform: none !important; box-shadow: none !important; }
+body.concerts-page .concert-date { position: relative; display: block; background: transparent; width: auto; padding: 0 0 10px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: .02em; color: #50031a; text-align: left; margin: 0 0 12px; }
+body.concerts-page .concert-date::before { content: ''; position: absolute; left: 0; bottom: 0; width: 34px; height: 0; border-top: 2px solid #c9a24d; background: none; transform: none; }
+body.concerts-page .concert-date::after { content: var(--dow, ''); font-size: 15px; margin-left: 4px; }
+body.concerts-page .concert-info { position: static; width: 100%; padding: 0; min-height: 284px; text-align: left; }
+body.concerts-page .concert-info a[data-lightbox] { position: absolute; left: 0; top: 30px; float: none; margin: 0; }
+body.concerts-page .concert-info a[data-lightbox] img { width: 215px; height: auto; max-height: 284px; max-width: none; object-fit: contain; background: #f3efe8; padding: 6px; float: none; margin: 0; border-radius: 0; }
+body.concerts-page .concert-info img:hover { transform: none; }
+body.concerts-page .concert-info h3 { font-family: 'Noto Serif JP', serif; font-size: 21px; line-height: 1.55; font-weight: 600; color: #26221e; margin: 0 0 14px; text-align: left !important; }
+body.concerts-page .concert-info p { font-size: 16px; font-weight: 500; color: #2e2a25; line-height: 1.8; margin: 5px 0; }
+body.concerts-page .info-label { display: inline-block; min-width: 3.4em; margin-right: .5em; white-space: nowrap; font-size: 12.5px; letter-spacing: .12em; color: #50031a; font-weight: 700; }
+body.concerts-page .concert-info p a { color: #50031a; text-decoration: underline; text-underline-offset: 3px; }
+body.concerts-page .map-link { color: #8f6f22; font-size: 13px; margin-left: 10px; text-decoration: none; border-bottom: 1px solid #c9a24d; padding-bottom: 1px; }
+
+/* プログラム：上下の罫だけ */
+body.concerts-page details.program { margin-top: 16px; border: none; border-top: 1px solid #e4ddd2; border-bottom: 1px solid #e4ddd2; }
+body.concerts-page details.program summary { cursor: pointer; list-style: none; display: flex; justify-content: flex-start; align-items: center; font-size: 14.5px; font-weight: 600; color: #50031a; letter-spacing: .1em; background: transparent; padding: 9px 2px; }
+body.concerts-page details.program summary::-webkit-details-marker { display: none; }
+body.concerts-page details.program summary::after { content: '＋'; font-size: 15px; margin-left: 10px; }
+body.concerts-page details.program[open ] summary::after { content: '－'; }
+body.concerts-page details.program ul { margin: 0; padding: 2px 2px 12px; list-style: none; }
+body.concerts-page details.program li { font-size: 14.5px; line-height: 1.9; padding-left: 16px; position: relative; }
+body.concerts-page details.program li::before { content: ''; position: absolute; left: 0; top: 13px; width: 6px; border-top: 1px solid #c9a24d; }
+
+/* アクション：軽く */
+body.concerts-page .concert-actions-container { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+body.concerts-page .share-concert { display: flex !important; align-items: center; gap: 8px; margin: 0 !important; text-align: left !important; font-size: 13px; color: #7d7466; }
+body.concerts-page .share-concert .share-button { width: 32px !important; height: 32px !important; flex: 0 0 32px; background: transparent !important; border: 1px solid #d8cfc0 !important; border-radius: 50% !important; display: inline-flex !important; align-items: center; justify-content: center; margin: 0 !important; padding: 0 !important; }
+body.concerts-page .share-concert .share-button svg { width: 15px; height: 15px; fill: #50031a; }
+body.concerts-page .calendar-button { background: transparent !important; color: #50031a !important; border: none; border-bottom: 1px solid #50031a; border-radius: 0; box-shadow: none !important; padding: 2px 0; font-family: 'Noto Serif JP', serif; font-size: 14px; letter-spacing: .05em; }
+body.concerts-page .calendar-button svg { width: 15px; height: 15px; fill: #50031a; vertical-align: -2px; margin-right: 5px; }
+
+@media screen and (max-width: 768px) {
+  body.concerts-page .concert-item { padding: 24px 0; }
+  body.concerts-page .concert-info { min-height: 0; }
+  body.concerts-page .concert-info a[data-lightbox] { position: static; display: block; margin-bottom: 14px; }
+  body.concerts-page .concert-info a[data-lightbox] img { width: 100%; height: auto; max-height: 250px; }
+  body.concerts-page .concert-date { font-size: 19px; }
+  body.concerts-page .concert-info h3 { font-size: 19px; }
+  body.concerts-page .concert-info p { font-size: 16px; }
+}
+</style>
 </head>
 <body class="concerts-page">
     <!-- スキップリンク（アクセシビリティ向上） -->
@@ -828,76 +898,6 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
-<style>
-/* ===== コンサートページ新デザイン上書き（もち案・独立ブロック） ===== */
-body.concerts-page { background: #faf7f2 !important; background-image: none !important; }
-body.concerts-page .concerts { max-width: 840px; }
-body.concerts-page .concerts { max-width: 1000px; margin: 0 auto; padding: 34px 20px 56px; text-align: left; }
-body.concerts-page .page-title { display: block; font-family: 'Playfair Display', 'Noto Serif JP', serif; font-size: 24px; letter-spacing: .22em; color: #50031a; font-weight: 600; text-align: left !important; border-bottom: none; margin: 0 0 4px; padding-bottom: 0; }
-body.concerts-page .page-title::after { display: none !important; }
-body.concerts-page .page-sub { font-family: 'Noto Sans JP', sans-serif; font-size: 12px; letter-spacing: .32em; color: #97897a; margin: 0 0 26px; text-align: left; }
-
-/* カナフィル：トップと同じ羽根つきテキストリンク */
-body.concerts-page .kanaphil-link-wrap { text-align: left; }
-body.concerts-page .kanaphil-link-wrap a { position: relative; display: inline-block; background: transparent !important; border: none !important; border-bottom: 1px solid #c9a24d !important; border-radius: 0 !important; padding: 0 17px 2px 0 !important; font-size: 15px !important; letter-spacing: .06em; color: #8f6f22; text-decoration: none; }
-body.concerts-page .kanaphil-link-wrap a::after { content: ''; position: absolute; right: 0; bottom: -1px; width: 11px; border-top: 1px solid #c9a24d; transform-origin: right center; transform: rotate(45deg); }
-
-/* フィルター・並び替え */
-body.concerts-page .concert-filters { justify-content: flex-start; gap: 10px; margin-bottom: 12px; }
-body.concerts-page .filter-button { font-family: 'Noto Serif JP', serif; font-size: 14px; background: transparent; border: 1px solid #d8cfc0; border-radius: 0; color: #7d7466; padding: 8px 18px; }
-body.concerts-page .filter-button.active { background: transparent; border-color: #50031a; color: #50031a; font-weight: 700; }
-body.concerts-page .filter-button:hover:not(.active) { background: transparent; border-color: #a8842c; color: #50031a; }
-body.concerts-page .sort-controls { text-align: left; font-size: 13.5px; color: #7d7466; margin-bottom: 6px; }
-body.concerts-page .sort-button { font-family: 'Noto Serif JP', serif; font-size: 13.5px; background: none; border: none; border-radius: 0; color: #7d7466; cursor: pointer; padding: 2px 6px; }
-body.concerts-page .sort-button.active { color: #50031a; font-weight: 700; background: transparent; }
-body.concerts-page .sort-button:hover { color: #50031a; }
-
-/* 公演：箱なし・罫線区切り */
-body.concerts-page .concerts-container { color: #33302b; }
-body.concerts-page .concert-item { box-sizing: border-box; position: relative; display: block; background: transparent !important; box-shadow: none !important; border: none; border-bottom: 1px solid #e4ddd2; border-radius: 0 !important; width: 100%; max-width: none; margin: 0; padding: 30px 0 30px 243px; overflow: visible; cursor: default; }
-body.concerts-page .concerts-container .concert-item:first-child { border-top: 1px solid #e4ddd2; }
-body.concerts-page .concert-item:hover { transform: none !important; box-shadow: none !important; }
-body.concerts-page .concert-date { position: relative; display: block; background: transparent; width: auto; padding: 0 0 10px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: .02em; color: #50031a; text-align: left; margin: 0 0 12px; }
-body.concerts-page .concert-date::before { content: ''; position: absolute; left: 0; bottom: 0; width: 34px; height: 0; border-top: 2px solid #c9a24d; background: none; transform: none; }
-body.concerts-page .concert-date::after { content: var(--dow, ''); font-size: 15px; margin-left: 4px; }
-body.concerts-page .concert-info { position: static; width: 100%; padding: 0; min-height: 284px; text-align: left; }
-body.concerts-page .concert-info a[data-lightbox] { position: absolute; left: 0; top: 30px; float: none; margin: 0; }
-body.concerts-page .concert-info a[data-lightbox] img { width: 215px; height: auto; max-height: 284px; max-width: none; object-fit: contain; background: #f3efe8; padding: 6px; float: none; margin: 0; border-radius: 0; }
-body.concerts-page .concert-info img:hover { transform: none; }
-body.concerts-page .concert-info h3 { font-family: 'Noto Serif JP', serif; font-size: 21px; line-height: 1.55; font-weight: 600; color: #26221e; margin: 0 0 14px; text-align: left !important; }
-body.concerts-page .concert-info p { font-size: 16px; font-weight: 500; color: #2e2a25; line-height: 1.8; margin: 5px 0; }
-body.concerts-page .info-label { display: inline-block; min-width: 3.4em; margin-right: .5em; white-space: nowrap; font-size: 12.5px; letter-spacing: .12em; color: #50031a; font-weight: 700; }
-body.concerts-page .concert-info p a { color: #50031a; text-decoration: underline; text-underline-offset: 3px; }
-body.concerts-page .map-link { color: #8f6f22; font-size: 13px; margin-left: 10px; text-decoration: none; border-bottom: 1px solid #c9a24d; padding-bottom: 1px; }
-
-/* プログラム：上下の罫だけ */
-body.concerts-page details.program { margin-top: 16px; border: none; border-top: 1px solid #e4ddd2; border-bottom: 1px solid #e4ddd2; }
-body.concerts-page details.program summary { cursor: pointer; list-style: none; display: flex; justify-content: flex-start; align-items: center; font-size: 14.5px; font-weight: 600; color: #50031a; letter-spacing: .1em; background: transparent; padding: 9px 2px; }
-body.concerts-page details.program summary::-webkit-details-marker { display: none; }
-body.concerts-page details.program summary::after { content: '＋'; font-size: 15px; margin-left: 10px; }
-body.concerts-page details.program[open ] summary::after { content: '－'; }
-body.concerts-page details.program ul { margin: 0; padding: 2px 2px 12px; list-style: none; }
-body.concerts-page details.program li { font-size: 14.5px; line-height: 1.9; padding-left: 16px; position: relative; }
-body.concerts-page details.program li::before { content: ''; position: absolute; left: 0; top: 13px; width: 6px; border-top: 1px solid #c9a24d; }
-
-/* アクション：軽く */
-body.concerts-page .concert-actions-container { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
-body.concerts-page .share-concert { display: flex !important; align-items: center; gap: 8px; margin: 0 !important; text-align: left !important; font-size: 13px; color: #7d7466; }
-body.concerts-page .share-concert .share-button { width: 32px !important; height: 32px !important; flex: 0 0 32px; background: transparent !important; border: 1px solid #d8cfc0 !important; border-radius: 50% !important; display: inline-flex !important; align-items: center; justify-content: center; margin: 0 !important; padding: 0 !important; }
-body.concerts-page .share-concert .share-button svg { width: 15px; height: 15px; fill: #50031a; }
-body.concerts-page .calendar-button { background: transparent !important; color: #50031a !important; border: none; border-bottom: 1px solid #50031a; border-radius: 0; box-shadow: none !important; padding: 2px 0; font-family: 'Noto Serif JP', serif; font-size: 14px; letter-spacing: .05em; }
-body.concerts-page .calendar-button svg { width: 15px; height: 15px; fill: #50031a; vertical-align: -2px; margin-right: 5px; }
-
-@media screen and (max-width: 768px) {
-  body.concerts-page .concert-item { padding: 24px 0; }
-  body.concerts-page .concert-info { min-height: 0; }
-  body.concerts-page .concert-info a[data-lightbox] { position: static; display: block; margin-bottom: 14px; }
-  body.concerts-page .concert-info a[data-lightbox] img { width: 100%; height: auto; max-height: 250px; }
-  body.concerts-page .concert-date { font-size: 19px; }
-  body.concerts-page .concert-info h3 { font-size: 19px; }
-  body.concerts-page .concert-info p { font-size: 16px; }
-}
-</style>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var dow = ['日', '月', '火', '水', '木', '金', '土'];

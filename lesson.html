@@ -1379,7 +1379,101 @@
         <link rel="stylesheet" href="mobile-fixes.css">
         <!-- モーダル機能強化用JavaScript -->
         <script src="modal-enhancements.js"></script>
-    </head>
+    <style>
+/* === 新デザイン上書き（最終・独立ブロック） === */
+body.lesson-page { background: #fbf9f5; }
+.lesson { background: transparent !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; max-width: 880px; margin: 6px auto 0; padding: 24px 24px 52px; }
+.lesson .page-title { text-align: left !important; font-size: 24px; letter-spacing: .22em; color: #50031a; border-bottom: none !important; padding-bottom: 0; margin-bottom: 4px; }
+.lesson .page-title::after { display: none !important; }
+.lesson-sub { text-align: left !important; font-size: 12px; letter-spacing: .32em; color: #97897a; margin: 0; }
+.lesson p { text-align: left; }
+.lesson-section { background: transparent !important; background-color: transparent !important; box-shadow: none !important; border: none !important; border-top: 1px solid #e5ded2 !important; border-radius: 0 !important; padding: 30px 0 6px !important; margin: 30px 0 0 !important; overflow: visible !important; }
+.lesson-section::before { display: none !important; }
+.lesson-section:hover { box-shadow: none !important; transform: none !important; }
+.lesson-section h3 { font-family: 'Noto Serif JP', serif; font-size: 17px; letter-spacing: .14em; color: #50031a; text-align: left; padding-left: 0 !important; display: flex; align-items: center; gap: 9px; }
+.lesson-section h3 svg { width: 19px; height: 19px; flex: 0 0 19px; }
+.lesson-section h3 svg[fill="#50031a"] { fill: #a8842c; }
+.lesson-section h3 svg[stroke="#50031a"] { stroke: #a8842c; }
+.lesson-section ul li { background: transparent !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; padding: 3px 0 3px 20px; margin-bottom: 0; text-align: left; }
+.lesson-section ul li::before { left: 0; color: #a8842c; }
+.price-table { box-shadow: none !important; border-radius: 0 !important; }
+.price-table th { background: transparent !important; background-color: transparent !important; color: #97897a !important; font-weight: 400; font-size: 13px; letter-spacing: .08em; border-bottom: 1px solid #ece5d8; padding: 10px 8px 10px 0; }
+.price-table td { background: transparent !important; border-bottom: 1px solid #ece5d8; padding: 10px 8px 10px 0; }
+.price-table tr:nth-child(even) { background: transparent !important; }
+.price-table tr:hover { background: transparent !important; }
+.price-table .price { text-align: left; font-weight: 400; color: inherit; }
+.apply-h { font-family: 'Noto Serif JP', serif; font-size: 17px; letter-spacing: .14em; color: #50031a; text-align: left; border-top: 1px solid #e5ded2; padding-top: 30px; margin-top: 30px; }
+.contact-option-card { background: transparent !important; border: none !important; box-shadow: none !important; }
+.contact-option-link { background: none !important; color: #50031a !important; border: none !important; border-bottom: 1px solid #50031a !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 15px 2px 0; position: relative; font-size: 14.5px; letter-spacing: .08em; display: inline-block; }
+.contact-option-link::after { content: ''; position: absolute; right: 0; bottom: -1px; width: 9px; border-top: 1px solid #50031a; transform-origin: right center; transform: rotate(45deg); }
+.email-guidelines { background: transparent !important; border: none !important; }
+.faq-title { text-align: left !important; font-size: 20px; color: #50031a; }
+.faq-title::after { display: none !important; }
+details.faq-item { border: none !important; border-top: 1px solid #ece5d8 !important; border-radius: 0 !important; box-shadow: none !important; margin-bottom: 0; overflow: visible; }
+details.faq-item summary { background: transparent !important; text-align: left; padding-left: 0; }
+details.faq-item .faq-content { background: transparent !important; text-align: left; padding: 4px 0 18px; }
+details.faq-item[open] summary { background: transparent !important; color: #50031a !important; padding: 12px 40px 12px 0; }
+details.faq-item[open] summary::after { color: #50031a !important; }
+details.faq-item summary { font-weight: 600; }
+.lesson-section h3 { font-size: 19px; position: relative; padding-bottom: 10px; }
+.lesson-section h3::after { content: ''; position: absolute; left: 0; bottom: 0; width: 34px; border-bottom: 2px solid #c9a24d; }
+.lesson-section ul li { padding: 2px 0 2px 20px; line-height: 1.75; }
+.lesson-section ul li::before { top: .86em; transform: translateY(-50%); font-size: 1.05em; }
+.lesson-section { border-top: 1px solid #ddd2bf !important; }
+.lesson-section h3 { border-bottom: none !important; }
+.apply-h { border-left: none !important; font-size: 19px; position: relative; padding-bottom: 10px; }
+.apply-h::after { content: ''; position: absolute; left: 0; bottom: 0; width: 34px; border-bottom: 2px solid #c9a24d; }
+.lesson .apply-h { font-size: 19px !important; border-left: none !important; border-bottom: none !important; }
+.lesson .apply-h { padding-left: 0 !important; }
+.lesson-sub { font-size: 12px !important; color: #97897a !important; padding-left: 0 !important; margin-left: 0 !important; }
+.lesson > p { padding-left: 0 !important; margin-left: 0 !important; }
+.lesson > p { line-height: 1.85 !important; margin-bottom: 8px !important; }
+.lesson p, .lesson-section li, .price-table th, .price-table td, .price-note p, details.faq-item .faq-content, .contact-method-intro, .tab-button, .email-guidelines li { font-family: 'Noto Sans JP', sans-serif; }
+.email-guidelines { background: transparent !important; background-color: transparent !important; padding: 0 !important; border-radius: 0 !important; }
+.email-guidelines h4 { color: #50031a; font-size: 15px; margin-bottom: 8px; }
+.email-button { background: transparent !important; background-color: transparent !important; color: #50031a !important; border: 1px solid #50031a; border-radius: 0 !important; box-shadow: none !important; padding: 11px 31px; display: inline-block; }
+.email-button:hover { background: rgba(80,3,26,.06) !important; }
+.contact-method-intro { text-align: left; }
+.apply-block + .apply-block { border-top: 1px solid #ddd2bf; margin-top: 26px; padding-top: 26px; }
+.apply-sub { font-family: 'Noto Serif JP', serif; font-size: 17px; color: #50031a; font-weight: 600; display: flex; align-items: center; gap: 10px; margin: 0 0 12px; text-align: left; }
+.apply-ic { color: #a8842c; display: inline-flex; flex: none; }
+.btn-form { display: inline-block; background: #50031a; color: #fff !important; text-decoration: none; padding: 12px 32px; font-size: 14.5px; letter-spacing: .06em; }
+.btn-form:hover { background: #6d0a26; }
+.email-contact { text-align: left; }
+.lesson .email-guidelines { background: transparent !important; background-color: transparent !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; padding: 0 !important; margin: 14px 0 18px !important; }
+.lesson .email-guidelines h4 { border-left: none !important; padding-left: 0 !important; font-size: 15px !important; color: #50031a !important; margin-bottom: 8px !important; }
+.lesson .email-guidelines li { background: transparent !important; background-color: transparent !important; border-radius: 0 !important; box-shadow: none !important; padding: 2px 0 !important; margin-bottom: 2px !important; line-height: 1.8 !important; }
+.lesson .email-contact { background: transparent !important; background-color: transparent !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; padding: 0 !important; max-width: none !important; }
+.contact-method-intro { font-size: 14.5px !important; font-weight: 400 !important; color: #2b2320 !important; padding: 0 !important; margin: 0 0 22px !important; line-height: 1.9 !important; }
+.btn-form, .email-button { text-decoration: none !important; font-family: 'Noto Sans JP', sans-serif; }
+.apply-block { text-align: left; }
+
+
+@media screen and (max-width: 768px) { .btn-form { display: block; text-align: center; } }
+
+
+
+
+.tab-button { background: transparent !important; box-shadow: none !important; }
+.contact-option-card p { text-align: left; }
+
+
+.price-table th { color: #50031a !important; font-weight: 600; border-bottom: 2px solid #c9a24d !important; }
+@media screen and (max-width: 768px) {
+  .price-table tr { border-bottom: 1px solid #ddd2bf; padding: 10px 0; }
+  .price-table td:nth-child(4) { font-weight: 600; color: #50031a; }
+}
+
+
+
+@media screen and (max-width: 768px) {
+  .price-table thead { display: none; }
+  .price-table tr { display: block; margin-bottom: 6px; }
+  .price-table td { display: inline; border: none; padding: 0; margin-right: .5em; }
+  .price-table td:nth-child(3)::after { content: "／"; margin-left: .5em; }
+}
+</style>
+</head>
     <!-- スタイルの変更内容
 1. レッスンセクションごとにカード化し、縦線の重複を解消
 2. リストアイテムの左側の縦線を削除し、ドット形式に変更
@@ -1607,99 +1701,5 @@
     
     <script src="script.js"></script>
     <!-- デザイン改善用のスクリプト -->
-<style>
-/* === 新デザイン上書き（最終・独立ブロック） === */
-body.lesson-page { background: #fbf9f5; }
-.lesson { background: transparent !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; max-width: 880px; margin: 6px auto 0; padding: 24px 24px 52px; }
-.lesson .page-title { text-align: left !important; font-size: 24px; letter-spacing: .22em; color: #50031a; border-bottom: none !important; padding-bottom: 0; margin-bottom: 4px; }
-.lesson .page-title::after { display: none !important; }
-.lesson-sub { text-align: left !important; font-size: 12px; letter-spacing: .32em; color: #97897a; margin: 0; }
-.lesson p { text-align: left; }
-.lesson-section { background: transparent !important; background-color: transparent !important; box-shadow: none !important; border: none !important; border-top: 1px solid #e5ded2 !important; border-radius: 0 !important; padding: 30px 0 6px !important; margin: 30px 0 0 !important; overflow: visible !important; }
-.lesson-section::before { display: none !important; }
-.lesson-section:hover { box-shadow: none !important; transform: none !important; }
-.lesson-section h3 { font-family: 'Noto Serif JP', serif; font-size: 17px; letter-spacing: .14em; color: #50031a; text-align: left; padding-left: 0 !important; display: flex; align-items: center; gap: 9px; }
-.lesson-section h3 svg { width: 19px; height: 19px; flex: 0 0 19px; }
-.lesson-section h3 svg[fill="#50031a"] { fill: #a8842c; }
-.lesson-section h3 svg[stroke="#50031a"] { stroke: #a8842c; }
-.lesson-section ul li { background: transparent !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; padding: 3px 0 3px 20px; margin-bottom: 0; text-align: left; }
-.lesson-section ul li::before { left: 0; color: #a8842c; }
-.price-table { box-shadow: none !important; border-radius: 0 !important; }
-.price-table th { background: transparent !important; background-color: transparent !important; color: #97897a !important; font-weight: 400; font-size: 13px; letter-spacing: .08em; border-bottom: 1px solid #ece5d8; padding: 10px 8px 10px 0; }
-.price-table td { background: transparent !important; border-bottom: 1px solid #ece5d8; padding: 10px 8px 10px 0; }
-.price-table tr:nth-child(even) { background: transparent !important; }
-.price-table tr:hover { background: transparent !important; }
-.price-table .price { text-align: left; font-weight: 400; color: inherit; }
-.apply-h { font-family: 'Noto Serif JP', serif; font-size: 17px; letter-spacing: .14em; color: #50031a; text-align: left; border-top: 1px solid #e5ded2; padding-top: 30px; margin-top: 30px; }
-.contact-option-card { background: transparent !important; border: none !important; box-shadow: none !important; }
-.contact-option-link { background: none !important; color: #50031a !important; border: none !important; border-bottom: 1px solid #50031a !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 15px 2px 0; position: relative; font-size: 14.5px; letter-spacing: .08em; display: inline-block; }
-.contact-option-link::after { content: ''; position: absolute; right: 0; bottom: -1px; width: 9px; border-top: 1px solid #50031a; transform-origin: right center; transform: rotate(45deg); }
-.email-guidelines { background: transparent !important; border: none !important; }
-.faq-title { text-align: left !important; font-size: 20px; color: #50031a; }
-.faq-title::after { display: none !important; }
-details.faq-item { border: none !important; border-top: 1px solid #ece5d8 !important; border-radius: 0 !important; box-shadow: none !important; margin-bottom: 0; overflow: visible; }
-details.faq-item summary { background: transparent !important; text-align: left; padding-left: 0; }
-details.faq-item .faq-content { background: transparent !important; text-align: left; padding: 4px 0 18px; }
-details.faq-item[open] summary { background: transparent !important; color: #50031a !important; padding: 12px 40px 12px 0; }
-details.faq-item[open] summary::after { color: #50031a !important; }
-details.faq-item summary { font-weight: 600; }
-.lesson-section h3 { font-size: 19px; position: relative; padding-bottom: 10px; }
-.lesson-section h3::after { content: ''; position: absolute; left: 0; bottom: 0; width: 34px; border-bottom: 2px solid #c9a24d; }
-.lesson-section ul li { padding: 2px 0 2px 20px; line-height: 1.75; }
-.lesson-section ul li::before { top: .86em; transform: translateY(-50%); font-size: 1.05em; }
-.lesson-section { border-top: 1px solid #ddd2bf !important; }
-.lesson-section h3 { border-bottom: none !important; }
-.apply-h { border-left: none !important; font-size: 19px; position: relative; padding-bottom: 10px; }
-.apply-h::after { content: ''; position: absolute; left: 0; bottom: 0; width: 34px; border-bottom: 2px solid #c9a24d; }
-.lesson .apply-h { font-size: 19px !important; border-left: none !important; border-bottom: none !important; }
-.lesson .apply-h { padding-left: 0 !important; }
-.lesson-sub { font-size: 12px !important; color: #97897a !important; padding-left: 0 !important; margin-left: 0 !important; }
-.lesson > p { padding-left: 0 !important; margin-left: 0 !important; }
-.lesson > p { line-height: 1.85 !important; margin-bottom: 8px !important; }
-.lesson p, .lesson-section li, .price-table th, .price-table td, .price-note p, details.faq-item .faq-content, .contact-method-intro, .tab-button, .email-guidelines li { font-family: 'Noto Sans JP', sans-serif; }
-.email-guidelines { background: transparent !important; background-color: transparent !important; padding: 0 !important; border-radius: 0 !important; }
-.email-guidelines h4 { color: #50031a; font-size: 15px; margin-bottom: 8px; }
-.email-button { background: transparent !important; background-color: transparent !important; color: #50031a !important; border: 1px solid #50031a; border-radius: 0 !important; box-shadow: none !important; padding: 11px 31px; display: inline-block; }
-.email-button:hover { background: rgba(80,3,26,.06) !important; }
-.contact-method-intro { text-align: left; }
-.apply-block + .apply-block { border-top: 1px solid #ddd2bf; margin-top: 26px; padding-top: 26px; }
-.apply-sub { font-family: 'Noto Serif JP', serif; font-size: 17px; color: #50031a; font-weight: 600; display: flex; align-items: center; gap: 10px; margin: 0 0 12px; text-align: left; }
-.apply-ic { color: #a8842c; display: inline-flex; flex: none; }
-.btn-form { display: inline-block; background: #50031a; color: #fff !important; text-decoration: none; padding: 12px 32px; font-size: 14.5px; letter-spacing: .06em; }
-.btn-form:hover { background: #6d0a26; }
-.email-contact { text-align: left; }
-.lesson .email-guidelines { background: transparent !important; background-color: transparent !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; padding: 0 !important; margin: 14px 0 18px !important; }
-.lesson .email-guidelines h4 { border-left: none !important; padding-left: 0 !important; font-size: 15px !important; color: #50031a !important; margin-bottom: 8px !important; }
-.lesson .email-guidelines li { background: transparent !important; background-color: transparent !important; border-radius: 0 !important; box-shadow: none !important; padding: 2px 0 !important; margin-bottom: 2px !important; line-height: 1.8 !important; }
-.lesson .email-contact { background: transparent !important; background-color: transparent !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; padding: 0 !important; max-width: none !important; }
-.contact-method-intro { font-size: 14.5px !important; font-weight: 400 !important; color: #2b2320 !important; padding: 0 !important; margin: 0 0 22px !important; line-height: 1.9 !important; }
-.btn-form, .email-button { text-decoration: none !important; font-family: 'Noto Sans JP', sans-serif; }
-.apply-block { text-align: left; }
-
-
-@media screen and (max-width: 768px) { .btn-form { display: block; text-align: center; } }
-
-
-
-
-.tab-button { background: transparent !important; box-shadow: none !important; }
-.contact-option-card p { text-align: left; }
-
-
-.price-table th { color: #50031a !important; font-weight: 600; border-bottom: 2px solid #c9a24d !important; }
-@media screen and (max-width: 768px) {
-  .price-table tr { border-bottom: 1px solid #ddd2bf; padding: 10px 0; }
-  .price-table td:nth-child(4) { font-weight: 600; color: #50031a; }
-}
-
-
-
-@media screen and (max-width: 768px) {
-  .price-table thead { display: none; }
-  .price-table tr { display: block; margin-bottom: 6px; }
-  .price-table td { display: inline; border: none; padding: 0; margin-right: .5em; }
-  .price-table td:nth-child(3)::after { content: "／"; margin-left: .5em; }
-}
-</style>
 </body>
 </html>
