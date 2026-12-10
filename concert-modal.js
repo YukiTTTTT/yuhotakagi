@@ -82,7 +82,8 @@ document.addEventListener('DOMContentLoaded', function() {
   <!-- カレンダーオプションメニュー -->
   <div id="calendar-options-menu" class="calendar-options-menu">
     <div class="calendar-options-header">
-      <h4>カレンダーを選択</h4>
+      <h4>カレンダーに追加</h4>
+      <div class="calendar-options-sub"></div>
       <span id="close-calendar-options" class="close-options">&times;</span>
     </div>
     <div class="calendar-options-body">
@@ -91,26 +92,27 @@ document.addEventListener('DOMContentLoaded', function() {
           <path fill="#4285F4" d="M12.72 13.15v-3.5c0-.13-.1-.23-.23-.23h-1.04c-.13 0-.23.1-.23.23v4.11c0 .13.1.23.23.23h3.49c.13 0 .23-.1.23-.23v-1.04c0-.13-.1-.23-.23-.23h-2.22z"></path>
           <path fill="#EA4335" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11.5c0 .83-.67 1.5-1.5 1.5h-7c-.83 0-1.5-.67-1.5-1.5v-7c0-.83.67-1.5 1.5-1.5h7c.83 0 1.5.67 1.5 1.5v7z"></path>
         </svg>
-        Google カレンダー
+        <span class="calendar-option-text">Google カレンダー</span>
       </a>
       <a id="ical-link" href="#" download="concert.ics" class="calendar-option">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
           <path fill="#157EFB" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7v-5z"></path>
         </svg>
-        iCalendar (.ics)
+        <span class="calendar-option-text">iCalendar (.ics)<span class="calendar-option-hint">iPhone・Macの方はこちら</span></span>
       </a>
       <a id="outlook-link" href="#" target="_blank" rel="noopener noreferrer" class="calendar-option">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
           <path fill="#0078D4" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7v-5z"></path>
         </svg>
-        Outlook
+        <span class="calendar-option-text">Outlook</span>
       </a>
       <a id="yahoo-link" href="#" target="_blank" rel="noopener noreferrer" class="calendar-option">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
           <path fill="#5F01D1" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7v-5z"></path>
         </svg>
-        Yahoo!カレンダー
+        <span class="calendar-option-text">Yahoo!カレンダー</span>
       </a>
+      <a href="#" id="cancel-calendar-options" class="calendar-cancel">キャンセル</a>
     </div>
   </div>
   `;
@@ -338,6 +340,19 @@ document.querySelectorAll('.concert-item .calendar-button, .modal-button.calenda
     calendarOptionsMenu.style.display = 'none';
   });
   
+  // キャンセル（モバイル用）で閉じる
+  document.getElementById('cancel-calendar-options').addEventListener('click', function(e) {
+    e.preventDefault();
+    calendarOptionsMenu.style.display = 'none';
+  });
+  
+  // カレンダーを選んだらメニューを閉じる
+  calendarOptionsMenu.querySelectorAll('.calendar-option').forEach(function(option) {
+    option.addEventListener('click', function() {
+      calendarOptionsMenu.style.display = 'none';
+    });
+  });
+  
   // カレンダーメニューを設定して表示する関数
   function setupCalendarMenu(title, date, venue, time, buttonElement) {
     console.log('setupCalendarMenu 引数:', { title, date, venue, time });
@@ -371,8 +386,10 @@ document.querySelectorAll('.concert-item .calendar-button, .modal-button.calenda
     document.getElementById('yahoo-link').href = generateYahooLink(title, date, venue, time);
     
     // ヘッダータイトルに情報を追加
-    document.querySelector('.calendar-options-header h4').textContent = 
-      `カレンダーを選択 (${date} ${time})`;
+    document.querySelector('.calendar-options-header h4').textContent = 'カレンダーに追加';
+    const plainTitle = title.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    document.querySelector('.calendar-options-sub').textContent =
+      `${plainTitle}　${date} ${time}`;
     
     // まず既存のメニューを非表示に
     calendarOptionsMenu.style.display = 'none';
@@ -386,21 +403,25 @@ document.querySelectorAll('.concert-item .calendar-button, .modal-button.calenda
     
     // まずボタンの表示を確認して位置を設定
     setTimeout(() => {
-      const menuWidth = Math.min(280, window.innerWidth * 0.8);
+      const menuWidth = Math.min(320, window.innerWidth * 0.8);
       
       if (window.innerWidth <= 768) {
-        // モバイル表示 - 画面中央に表示
-        calendarOptionsMenu.style.width = menuWidth + 'px';
+        // モバイル表示 - 画面下部のシートとして表示
+        calendarOptionsMenu.style.width = 'auto';
         calendarOptionsMenu.style.position = 'fixed';
-        calendarOptionsMenu.style.top = '50%';
-        calendarOptionsMenu.style.left = '50%';
-        calendarOptionsMenu.style.transform = 'translate(-50%, -50%)';
+        calendarOptionsMenu.style.top = 'auto';
+        calendarOptionsMenu.style.left = '0';
+        calendarOptionsMenu.style.right = '0';
+        calendarOptionsMenu.style.bottom = '0';
+        calendarOptionsMenu.style.transform = 'none';
       } else {
         // デスクトップ表示 - ボタンの真下に表示
         const left = Math.max(10, Math.min(buttonRect.left, window.innerWidth - menuWidth - 10));
         calendarOptionsMenu.style.width = menuWidth + 'px';
         calendarOptionsMenu.style.top = (buttonRect.bottom + window.scrollY + 5) + 'px';
         calendarOptionsMenu.style.left = left + 'px';
+        calendarOptionsMenu.style.right = 'auto';
+        calendarOptionsMenu.style.bottom = 'auto';
         calendarOptionsMenu.style.transform = 'none';
       }
       

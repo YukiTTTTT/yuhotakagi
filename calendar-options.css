@@ -1,65 +1,119 @@
-/* カレンダーオプションのスタイル */
+/* カレンダーオプションメニューのスタイル（2026-12-11 改善版）
+   concert-modal.css の同名ルールを後読みで上書きする */
 .calendar-options-menu {
+  display: none;
   position: absolute;
-  width: 250px;
-  background-color: white;
-  border-radius: 8px;
-  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
-  z-index: 1000;
+  width: 320px;
+  background-color: #fff;
+  border: 1px solid #d8cfc0;
+  border-top: 2px solid #50031a;
+  border-radius: 0;
+  box-shadow: 0 6px 24px rgba(56, 40, 30, 0.14);
+  z-index: 9999;
   overflow: hidden;
+  font-family: 'Noto Serif JP', serif;
   animation: menuFadeIn 0.2s ease;
 }
 
 @keyframes menuFadeIn {
-  from { opacity: 0; transform: translateY(-10px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .calendar-options-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 15px;
-  background-color: #f8f8f8;
-  border-bottom: 1px solid #eee;
+  position: relative;
+  display: block;
+  padding: 14px 44px 4px 18px;
+  background-color: #fff;
+  border-bottom: none;
 }
 
 .calendar-options-header h4 {
   margin: 0;
-  font-size: 1.1em;
-  color: #333;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: #50031a;
+}
+
+.calendar-options-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #97897a;
 }
 
 .close-options {
-  font-size: 20px;
-  color: #777;
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  line-height: 1;
+  color: #97897a;
   cursor: pointer;
+  border-radius: 0;
   transition: color 0.2s;
 }
 
 .close-options:hover {
   color: #50031a;
+  background-color: transparent;
 }
 
 .calendar-options-body {
-  padding: 10px 0;
+  padding: 4px 18px 8px;
 }
 
 .calendar-option {
   display: flex;
   align-items: center;
-  padding: 10px 15px;
+  gap: 12px;
+  padding: 12px 2px;
+  border-top: 1px solid #e4ddd2;
   text-decoration: none;
-  color: #333;
+  color: #33302b;
+  font-size: 15px;
+  font-weight: 500;
   transition: background-color 0.2s;
 }
 
 .calendar-option:hover {
-  background-color: #f5f5f5;
+  background-color: #faf7f2;
 }
 
 .calendar-option svg {
-  margin-right: 10px;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  margin-right: 0;
+}
+
+.calendar-option-text {
+  line-height: 1.45;
+}
+
+.calendar-option-hint {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: #97897a;
+  margin-top: 1px;
+}
+
+.calendar-option::after {
+  content: '→';
+  margin-left: auto;
+  color: #c9a24d;
+  font-size: 15px;
+}
+
+.calendar-cancel {
+  display: none;
 }
 
 /* カレンダーボタンのスタイル改善 */
@@ -97,17 +151,59 @@
   transform: translateY(2px);
 }
 
-/* モバイル対応 */
+/* モバイル対応：画面下部のシートとして表示 */
 @media screen and (max-width: 768px) {
   .calendar-options-menu {
-    width: 90%;
-    max-width: 280px;
-    position: fixed;
-    top: 50% !important;
-    left: 50% !important;
-    transform: translate(-50%, -50%);
+    width: auto !important;
+    max-width: none !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    bottom: 0 !important;
+    transform: none !important;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    box-shadow: 0 0 0 100vmax rgba(38, 28, 22, 0.45);
+    animation: sheetUp 0.25s ease;
   }
-  
+
+  @keyframes sheetUp {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+  }
+
+  .calendar-options-header {
+    padding: 18px 48px 4px 20px;
+  }
+
+  .calendar-options-header h4 {
+    font-size: 16px;
+  }
+
+  .calendar-options-sub {
+    font-size: 12.5px;
+  }
+
+  .calendar-options-body {
+    padding: 4px 20px 10px;
+  }
+
+  .calendar-option {
+    padding: 15px 2px;
+    font-size: 15.5px;
+  }
+
+  .calendar-cancel {
+    display: block;
+    text-align: center;
+    padding: 14px;
+    border-top: 1px solid #e4ddd2;
+    font-size: 14px;
+    color: #50031a;
+    text-decoration: none;
+  }
+
   .calendar-button {
     width: 100%;
     justify-content: center;
