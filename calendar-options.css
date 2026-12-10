@@ -195,6 +195,11 @@
     font-size: 15.5px;
   }
 
+  /* Yahoo!カレンダーはスマホWebで予定追加に対応していないため出さない */
+  #yahoo-link {
+    display: none;
+  }
+
   .calendar-cancel {
     display: block;
     text-align: center;

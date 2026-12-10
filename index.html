@@ -483,24 +483,62 @@
               .home-page .section-content h2 { font-family: 'Playfair Display', 'Noto Serif JP', serif; font-weight: 500; letter-spacing: .18em; }
               .home-page .section-button { font-family: 'Noto Serif JP', serif; letter-spacing: .08em; }
               .home-page .next-concert-title { font-family: 'Playfair Display', 'Noto Serif JP', serif; font-weight: 500; }
-              .next-concert { max-width: 1000px; margin: 0 auto; padding: 56px 20px 8px; }
-              .next-concert-title { text-align: center; color: #50031a; font-size: 1.9rem; letter-spacing: .12em; margin: 0 0 6px; font-weight: 700; }
-              .next-concert-title span { display: block; font-size: .85rem; letter-spacing: .3em; color: #8a6d77; margin-top: 6px; font-weight: 400; }
-              .next-concert .concert-item { cursor: pointer; text-align: left; }
-              .next-detail-btn { display: inline-block; margin-top: 10px; cursor: pointer; }
-              .next-concert-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 26px 0 8px; }
-              .next-concert-links .kanaphil-btn { background-color: #a8842c; }
-              .next-concert-links .kanaphil-btn:hover { background-color: #8f6f22; }
+              /* Next Concert：コンサートページと同じ書式＋淡い帯で少し目立たせる（2026-12-11） */
+              .next-concert-band { background: #f3efe8; }
+              .next-concert { max-width: 840px; margin: 0 auto; padding: 44px 20px 52px; text-align: left; }
+              .next-concert-title { text-align: left; color: #50031a; font-size: 24px; letter-spacing: .22em; margin: 0; font-weight: 600; }
+              .next-concert-title span { display: block; font-family: 'Noto Serif JP', serif; font-size: 12px; letter-spacing: .32em; color: #97897a; margin: 4px 0 26px; font-weight: 400; }
+              .next-concert .concert-item { position: relative; padding: 6px 0 0 268px !important; margin: 0 !important; background: transparent !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; cursor: default; text-align: left; box-sizing: border-box; }
+              .next-concert .concert-date { position: relative; display: block; background: transparent; width: auto; padding: 0 0 10px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: .02em; color: #50031a; text-align: left; margin: 0 0 12px; }
+              .next-concert .concert-date::before { content: ''; position: absolute; left: 0; bottom: 0; width: 34px; height: 0; border-top: 2px solid #c9a24d; background: none; transform: none; }
+              .next-concert .concert-date::after { content: var(--dow, ''); font-size: 15px; margin-left: 4px; }
+              .next-concert .concert-info { position: static; width: 100%; padding: 0; min-height: 318px; text-align: left; }
+              .next-concert .concert-info a[data-lightbox] { position: absolute; left: 0; top: 6px; float: none; margin: 0; }
+              .next-concert .concert-info a[data-lightbox] img { width: 240px; height: auto; max-height: 318px; max-width: none; object-fit: contain; background: #fff; padding: 6px; float: none; margin: 0; border-radius: 0; }
+              .next-concert .concert-info img:hover { transform: none; }
+              .next-concert .concert-info h3 { font-family: 'Noto Serif JP', serif; font-size: 23px; line-height: 1.55; font-weight: 600; color: #26221e; margin: 0 0 14px; text-align: left !important; }
+              .next-concert .concert-info p { font-size: 16px; font-weight: 500; color: #2e2a25; line-height: 1.8; margin: 5px 0; text-align: left; }
+              .next-concert .info-label { display: inline-block; min-width: 3.4em; margin-right: .5em; white-space: nowrap; font-size: 12.5px; letter-spacing: .12em; color: #50031a; font-weight: 700; }
+              .next-concert .concert-info p a { color: #50031a; text-decoration: underline; text-underline-offset: 3px; }
+              .next-concert .map-link { color: #8f6f22; font-size: 13px; margin-left: 10px; text-decoration: none; border-bottom: 1px solid #c9a24d; padding-bottom: 1px; }
+              .next-concert details.program { margin-top: 16px; border: none; border-top: 1px solid #e0d7c8; border-bottom: 1px solid #e0d7c8; }
+              .next-concert details.program summary { cursor: pointer; list-style: none; display: flex; justify-content: flex-start; align-items: center; font-size: 14.5px; font-weight: 600; color: #50031a; letter-spacing: .1em; background: transparent; padding: 9px 2px; }
+              .next-concert details.program summary::-webkit-details-marker { display: none; }
+              .next-concert details.program summary::after { content: '＋'; font-size: 15px; margin-left: 10px; }
+              .next-concert details.program[open ] summary::after { content: '－'; }
+              .next-concert details.program ul { margin: 0; padding: 2px 2px 12px; list-style: none; }
+              .next-concert details.program li { font-size: 14.5px; line-height: 1.9; padding-left: 16px; position: relative; text-align: left; }
+              .next-concert details.program li::before { content: ''; position: absolute; left: 0; top: 13px; width: 6px; border-top: 1px solid #c9a24d; }
+              .next-concert .concert-actions-container { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+              .next-concert .share-concert { display: flex !important; align-items: center; gap: 8px; margin: 0 !important; text-align: left !important; font-size: 13px; color: #7d7466; }
+              .next-concert .share-concert .share-button { width: 32px !important; height: 32px !important; flex: 0 0 32px; background: transparent !important; border: 1px solid #d8cfc0 !important; border-radius: 50% !important; display: inline-flex !important; align-items: center; justify-content: center; margin: 0 !important; padding: 0 !important; }
+              .next-concert .share-concert .share-button svg { width: 15px; height: 15px; fill: #50031a; }
+              .next-concert .calendar-button { background: transparent !important; color: #50031a !important; border: none; border-bottom: 1px solid #50031a; border-radius: 0; box-shadow: none !important; padding: 2px 0; font-family: 'Noto Serif JP', serif; font-size: 14px; letter-spacing: .05em; width: auto; }
+              .next-concert .calendar-button svg { width: 15px; height: 15px; fill: #50031a; vertical-align: -2px; margin-right: 5px; }
+              .next-all-link { margin-top: 24px; font-size: 15px; text-align: left; }
+              .next-all-link a { color: #8f6f22; text-decoration: none; border-bottom: 1px solid #c9a24d; padding-bottom: 2px; }
+              @media screen and (max-width: 768px) {
+                .next-concert { padding: 36px 20px 44px; }
+                .next-concert .concert-item { padding: 0 !important; }
+                .next-concert .concert-info { min-height: 0; }
+                .next-concert .concert-info a[data-lightbox] { position: static; display: block; margin-bottom: 14px; }
+                .next-concert .concert-info a[data-lightbox] img { width: 100%; height: auto; max-height: 250px; }
+                .next-concert .concert-date { font-size: 20px; }
+                .next-concert .concert-info h3 { font-size: 20px; }
+              }
               /* メニューカードを2列×2行にして、4枚目の横の空白をなくす */
               @media (min-width: 769px) {
                   .home-sections .section-container { grid-template-columns: repeat(2, 1fr); max-width: 880px; }
               }
             </style>
+            <div class="next-concert-band">
             <section class="next-concert">
                 <h2 class="next-concert-title">Next Concert<span>次の公演</span></h2>
                 <div id="next-concert-slot"></div>
-                <p id="next-concert-empty" style="display: none; text-align: center; color: #666; padding: 12px 0 4px;">次回の公演は決まり次第、こちらでお知らせします。</p>
+                <p id="next-concert-empty" style="display: none; color: #666; padding: 12px 0 4px;">次回の公演は決まり次第、こちらでお知らせします。</p>
+                <p class="next-all-link"><a href="concerts.html">すべての公演を見る</a></p>
             </section>
+            </div>
             <!-- ▲ Next Concert（ここまで） ▲ -->
 
             <style>
@@ -629,22 +667,62 @@
     return;
   }
   var c = upcoming[0].c;
+  var PAGE_URL = 'https://yuhotakagi.com/concerts.html';
+  var ICON_TW = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H4.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z\"/></svg>";
+  var ICON_FB = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z\"/></svg>";
+  var ICON_EM = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z\"/></svg>";
+  var ICON_CAL = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7v-5z\"/></svg>";
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function gcal(c) {
+    var dp = c.date.split('/');
+    var tm = /([0-9]{1,2}):([0-9]{2})/.exec(c.datetime || '');
+    var hh = tm ? +tm[1] : 13, mm = tm ? +tm[2] : 0;
+    function f(y, m, d, h, mi) { return y + pad(m) + pad(d) + "T" + pad(h) + pad(mi) + "00"; }
+    var start = f(dp[0], +dp[1], +dp[2], hh, mm);
+    var e = new Date(+dp[0], +dp[1] - 1, +dp[2], hh + 2, mm);
+    var end = f(e.getFullYear(), e.getMonth() + 1, e.getDate(), e.getHours(), e.getMinutes());
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(c.title.replace(/\n/g, ' ')) + '&dates=' + start + '/' + end + '&location=' + encodeURIComponent(c.venue || '') + '&details=' + encodeURIComponent(PAGE_URL);
+  }
+  function labeled(label, valueHTML) {
+    return '<p><span class="info-label">' + esc(label) + '</span>' + valueHTML + '</p>';
+  }
   var titleFlat = (c.title || '').replace(/\n/g, ' ');
+  var dow = ['日', '月', '火', '水', '木', '金', '土'][upcoming[0].d.getDay()];
   var h = '<div class="concert-item"' + (c.program && c.program.length ? ' data-program="' + esc(c.program.join('\n')) + '"' : '') + '>';
-  h += '<div class="concert-date">' + esc(c.date) + '</div>';
+  h += '<div class="concert-date" style="--dow:\'（' + dow + '）\'">' + esc(c.date) + '</div>';
   h += '<div class="concert-info">';
   if (c.image) { h += '<a href="' + esc(c.image) + '" data-lightbox="concert-images" data-title="' + esc(c.imageTitle || titleFlat) + '"><img src="' + esc(c.image) + '" alt="' + esc(c.alt || titleFlat) + '" loading="lazy"></a>'; }
   h += '<h3>' + esc(c.title || '').replace(/\n/g, '<br>') + '</h3>';
-  h += '<p>日時：' + esc(c.datetime) + '</p>';
-  h += '<p>会場：' + esc(c.venue) + '</p>';
+  h += labeled('日時', esc(c.datetime));
+  h += labeled('会場', esc(c.venue) + (c.venue ? '<a class="map-link" href="https://www.google.com/maps/search/' + encodeURIComponent(c.venue) + '" target="_blank" rel="noopener noreferrer">地図</a>' : ''));
   (c.lines || []).forEach(function (line) {
-    if (typeof line === 'string') { h += '<p>' + esc(line) + '</p>'; }
-    else { h += '<p>' + esc(line.label || '') + '<a href="' + esc(line.href) + '">' + esc(line.text) + '</a></p>'; }
+    if (typeof line === 'string') {
+      var idx = line.indexOf('：');
+      if (idx > 0 && idx <= 6) { h += labeled(line.slice(0, idx), esc(line.slice(idx + 1))); }
+      else { h += '<p>' + esc(line) + '</p>'; }
+    } else {
+      h += labeled(String(line.label || '').replace(/：$/, ''), '<a href="' + esc(line.href) + '">' + esc(line.text) + '</a>');
+    }
   });
-  if (c.link) { h += '<p>詳細：<a href="' + esc(c.link.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.link.text) + '</a></p>'; }
-  h += '<span class="section-button next-detail-btn">詳しく見る</span>';
+  if (c.link) { h += labeled('詳細', '<a href="' + esc(c.link.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.link.text) + '</a>'); }
+  if (c.program && c.program.length) {
+    h += '<details class="program"><summary>プログラム</summary><ul>';
+    c.program.forEach(function (p) { h += '<li>' + esc(p) + '</li>'; });
+    h += '</ul></details>';
+  }
+  h += '<div class="concert-actions-container"><div class="share-concert"><span>シェア：</span>';
+  h += '<a href="https://twitter.com/intent/tweet?text=' + encodeURIComponent(titleFlat) + '&url=' + encodeURIComponent(PAGE_URL) + '" target="_blank" rel="noopener noreferrer" class="share-button twitter" aria-label="Twitter">' + ICON_TW + '</a>';
+  h += '<a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(PAGE_URL) + '" target="_blank" rel="noopener noreferrer" class="share-button facebook" aria-label="Facebook">' + ICON_FB + '</a>';
+  h += '<a href="mailto:?subject=' + encodeURIComponent(titleFlat) + '&body=' + encodeURIComponent(c.date + " " + (c.venue || "") + "にて開催されます。" + PAGE_URL) + '" class="share-button email" aria-label="Email">' + ICON_EM + '</a>';
+  h += '</div>';
+  h += '<a href="' + gcal(c) + '" target="_blank" rel="noopener noreferrer" class="calendar-button">' + ICON_CAL + 'カレンダーに追加</a>';
+  h += '</div>';
   h += '</div></div>';
   slot.innerHTML = h;
+  // カードクリックで詳細モーダルを開かない（コンサートページと同じ扱い）
+  slot.addEventListener('click', function (e) {
+    if (!e.target.closest('a, button')) { e.stopPropagation(); }
+  }, true);
 })();
 </script>
 <script>

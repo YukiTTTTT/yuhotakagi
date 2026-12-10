@@ -158,8 +158,12 @@ document.querySelectorAll('.concert-item .calendar-button, .modal-button.calenda
       // コンサート一覧画面からの場合
       const title = concertItem.querySelector('h3').textContent;
       const date = concertItem.querySelector('.concert-date').textContent;
-      const venueEl = concertItem.querySelector('.concert-info p:nth-child(2)');
-      const venue = venueEl ? venueEl.textContent.replace('会場：', '').trim() : '';
+      let venue = '';
+      concertItem.querySelectorAll('.concert-info p').forEach(function (p) {
+        if (!venue && p.textContent.indexOf('会場') === 0) {
+          venue = p.textContent.replace(/^会場：?/, '').replace(/地図$/, '').trim();
+        }
+      });
       
       // 日時情報を含む段落を探す（通常は最初の段落）
       let timeText = '';
@@ -785,8 +789,9 @@ document.querySelectorAll('.concert-item .calendar-button, .modal-button.calenda
     // タイトルから改行タグを削除
     const cleanTitle = title.replace(/<br\s*\/?>/gi, ' ');
     
-    // Outlook URLを生成
-    return `https://outlook.office.com/calendar/0/deeplink/compose?subject=${encodeURIComponent(cleanTitle)}&location=${encodeURIComponent(venue)}&startdt=${formattedDate.start}&enddt=${formattedDate.end}&body=${encodeURIComponent(cleanTitle + ' - ' + venue + 'にて開催')}`;
+    // Outlook URLを生成（個人用 outlook.live.com 形式・日時はISO形式）
+    const toIso = (s) => s.replace(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})$/, '$1-$2-$3T$4:$5:$6');
+    return `https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject=${encodeURIComponent(cleanTitle)}&location=${encodeURIComponent(venue)}&startdt=${toIso(formattedDate.start)}&enddt=${toIso(formattedDate.end)}&body=${encodeURIComponent(cleanTitle + ' - ' + venue + 'にて開催')}`;
   }
   
   // Yahoo!カレンダー用のリンクを生成
