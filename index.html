@@ -544,7 +544,10 @@
             <!-- ▲ Next Concert（ここまで） ▲ -->
 
             <style>
-              .guide-blocks { overflow-x: clip; max-width: 1000px; margin: 0 auto; padding: 10px 20px 30px; }
+              .guide-blocks { max-width: 1000px; margin: 0 auto; padding: 10px 20px 0; }
+              .guide-band { background: #f3efe8; box-shadow: 0 0 0 100vmax #f3efe8; clip-path: inset(0 -100vmax); border-bottom: none; }
+              .guide-block:has(+ .guide-band) { border-bottom: none; }
+              .guide-band .guide-crow { border-bottom-color: #e0d7c8; }
               .guide-block { display: flex; gap: 34px; padding: 36px 0; border-bottom: 1px solid #e4ddd2; align-items: flex-start; }
               .guide-photo { flex: 0 0 300px; }
               .guide-photo img { width: 100%; height: auto; display: block; }
@@ -568,7 +571,7 @@
               .guide-link-kanaphil { color: #8f6f22; border-bottom: 1px solid #c9a24d; }
               .guide-fees { border-collapse: collapse; margin: 4px 0 14px; }
               .guide-fees td { padding: 3px 18px 3px 0; }
-              .guide-contact { text-align: center; padding: 38px 0 10px; }
+              .guide-contact { text-align: center; padding: 44px 0 52px; }
               .guide-contact p { line-height: 1.9; }
               @media (max-width: 640px) {
                 .guide-block { flex-direction: column; }
@@ -596,7 +599,7 @@
                         <a class="guide-link" href="profile.html">プロフィール全文へ</a>
                     </div>
                 </div>
-                <div class="guide-block">
+                <div class="guide-block guide-band">
                     <div class="guide-body">
                         <div class="guide-en">CONCERT</div>
                         <div class="guide-ja">ソロ・室内楽の公演予定</div>
@@ -621,7 +624,7 @@
                         <a class="guide-link" href="lesson.html">レッスンのご案内へ</a>
                     </div>
                 </div>
-                <div class="guide-contact">
+                <div class="guide-contact guide-band">
                     <div class="guide-en">CONTACT</div>
                     <div class="guide-ja">お問い合わせ</div>
                     <p>レッスンや演奏のご依頼など、お気軽にご連絡ください。</p>
