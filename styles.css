@@ -2289,11 +2289,11 @@ footer p { letter-spacing: .1em; }
   background-color: #50031a;
 }
 
-/* メニュー位置の統一（2026-12-11）：本文の列幅（1000px）の中で右寄せにし、
+/* メニュー位置の統一（2026-12-11）：本文の列幅（840px）の中で右寄せにし、
    トップページと下層ページで右端を揃える。スマホのメニューは従来通り。 */
 nav {
     justify-content: flex-end;
-    padding-right: max(30px, calc((100% - 1000px) / 2));
+    padding-right: max(30px, calc((100% - 840px) / 2));
     box-sizing: border-box;
 }
 @media screen and (max-width: 768px) {
