@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>カレンダーメニュー改善モック</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Serif JP', serif; background: #eee9e1; color: #33302b; padding: 28px 16px 48px; }
+  .note { max-width: 860px; margin: 0 auto 20px; font-size: 14px; line-height: 1.9; }
+  .note b { color: #50031a; }
+  .frames { display: flex; gap: 28px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+  .frame-label { text-align: center; font-size: 13px; letter-spacing: .14em; color: #8f6f22; margin-bottom: 8px; font-weight: 700; }
+
+  /* スマホ枠 */
+  .phone { width: 340px; height: 600px; background: #faf7f2; border: 1px solid #d8cfc0; position: relative; overflow: hidden; }
+  .phone .behind { padding: 26px 20px; filter: none; }
+  .phone .behind .date { font-size: 19px; color: #50031a; font-weight: 700; }
+  .phone .behind .date::after { content: ''; display: block; width: 34px; height: 2px; background: #c9a24d; margin-top: 7px; }
+  .phone .behind h3 { font-size: 18px; margin: 14px 0 10px; line-height: 1.5; }
+  .phone .behind p { font-size: 14px; line-height: 1.9; }
+  .phone .behind p .k { display: inline-block; width: 3.4em; font-size: 12px; color: #50031a; font-weight: 700; letter-spacing: .12em; }
+  .phone .dim { position: absolute; inset: 0; background: rgba(38, 28, 22, .45); }
+
+  /* ボトムシート */
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-top: 2px solid #50031a; padding: 18px 20px 10px; animation: up .25s ease; }
+  @keyframes up { from { transform: translateY(16px); opacity: .4; } to { transform: none; opacity: 1; } }
+  .sheet h4 { font-size: 16px; color: #50031a; letter-spacing: .06em; margin-bottom: 2px; }
+  .sheet .sub { font-size: 12.5px; color: #97897a; margin-bottom: 8px; }
+  .opt { display: flex; align-items: center; gap: 12px; padding: 14px 2px; border-top: 1px solid #e4ddd2; text-decoration: none; color: #33302b; }
+  .opt .ic { width: 26px; height: 26px; flex: 0 0 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #fff; font-family: sans-serif; font-weight: 700; }
+  .opt .tx { font-size: 15.5px; font-weight: 500; }
+  .opt .hint { display: block; font-size: 11.5px; color: #97897a; font-weight: 400; margin-top: 1px; }
+  .opt .arr { margin-left: auto; color: #c9a24d; font-size: 15px; }
+  .cancel { display: block; text-align: center; padding: 13px; font-size: 14px; color: #50031a; border-top: 1px solid #e4ddd2; text-decoration: none; }
+
+  /* PC枠 */
+  .pc { width: 460px; background: #faf7f2; border: 1px solid #d8cfc0; padding: 26px 28px 34px; position: relative; }
+  .pc p { font-size: 14.5px; line-height: 1.9; }
+  .pc p .k { display: inline-block; width: 3.4em; font-size: 12px; color: #50031a; font-weight: 700; letter-spacing: .12em; }
+  .cal-btn { display: inline-block; margin-top: 12px; font-size: 14px; color: #50031a; border-bottom: 1px solid #50031a; padding-bottom: 2px; }
+  .panel { margin-top: 12px; width: 320px; background: #fff; border: 1px solid #d8cfc0; border-top: 2px solid #50031a; padding: 14px 18px 6px; }
+  .panel h4 { font-size: 15px; color: #50031a; margin-bottom: 2px; }
+  .panel .sub { font-size: 12px; color: #97897a; margin-bottom: 4px; }
+  .panel .opt { padding: 11px 2px; }
+  .panel .opt .tx { font-size: 14.5px; }
+</style>
+</head>
+<body>
+<p class="note"><b>カレンダーメニュー改善案。</b>角丸とグレーの帯をやめてサイトの書式（白地・ワイン・罫線）に統一。スマホでは画面下から出るシート式にして、タップする行を大きく。選択肢には「iPhone・Macの方はこちら」のような一言を添えて、どれを選ぶか迷わないようにします。機能（4種類のカレンダー対応）は今のままです。</p>
+<div class="frames">
+  <div>
+    <div class="frame-label">スマートフォン</div>
+    <div class="phone">
+      <div class="behind">
+        <div class="date">2026/12/12（土）</div>
+        <h3>オルケストラ・クラシカ<br>第17回定期演奏会</h3>
+        <p><span class="k">日時</span>2026/12/12(土) 14:00開演</p>
+        <p><span class="k">会場</span>第一生命ホール</p>
+      </div>
+      <div class="dim"></div>
+      <div class="sheet">
+        <h4>カレンダーに追加</h4>
+        <div class="sub">オルケストラ・クラシカ 第17回定期演奏会<br>2026/12/12(土) 14:00開演</div>
+        <a class="opt" href="#"><span class="ic" style="background:#4285f4;">G</span><span class="tx">Google カレンダー</span><span class="arr">→</span></a>
+        <a class="opt" href="#"><span class="ic" style="background:#555;">●</span><span class="tx">iCalendar (.ics)<span class="hint">iPhone・Macの方はこちら</span></span><span class="arr">→</span></a>
+        <a class="opt" href="#"><span class="ic" style="background:#0072c6;">O</span><span class="tx">Outlook</span><span class="arr">→</span></a>
+        <a class="opt" href="#"><span class="ic" style="background:#7b1fa2;">Y!</span><span class="tx">Yahoo!カレンダー</span><span class="arr">→</span></a>
+        <a class="cancel" href="#">キャンセル</a>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="frame-label">PC（ボタンの下にパネル）</div>
+    <div class="pc">
+      <p><span class="k">日時</span>2026/12/12(土) 14:00開演</p>
+      <p><span class="k">会場</span>第一生命ホール</p>
+      <span class="cal-btn">カレンダーに追加</span>
+      <div class="panel">
+        <h4>カレンダーに追加</h4>
+        <div class="sub">2026/12/12(土) 14:00開演</div>
+        <a class="opt" href="#"><span class="ic" style="background:#4285f4;">G</span><span class="tx">Google カレンダー</span><span class="arr">→</span></a>
+        <a class="opt" href="#"><span class="ic" style="background:#555;">●</span><span class="tx">iCalendar (.ics)</span><span class="arr">→</span></a>
+        <a class="opt" href="#"><span class="ic" style="background:#0072c6;">O</span><span class="tx">Outlook</span><span class="arr">→</span></a>
+        <a class="opt" href="#"><span class="ic" style="background:#7b1fa2;">Y!</span><span class="tx">Yahoo!カレンダー</span><span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
