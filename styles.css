@@ -2288,3 +2288,17 @@ footer p { letter-spacing: .1em; }
 .hamburger-menu span {
   background-color: #50031a;
 }
+
+/* メニュー位置の統一（2026-12-11）：本文の列幅（1000px）の中で右寄せにし、
+   トップページと下層ページで右端を揃える。スマホのメニューは従来通り。 */
+nav {
+    justify-content: flex-end;
+    padding-right: max(30px, calc((100% - 1000px) / 2));
+    box-sizing: border-box;
+}
+@media screen and (max-width: 768px) {
+    nav {
+        justify-content: center;
+        padding-right: 0;
+    }
+}
