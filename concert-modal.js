@@ -239,7 +239,7 @@ document.querySelectorAll('.concert-item .calendar-button, .modal-button.calenda
     closeModal();
   });
   
-  // モーダル外クリックで閉じる
+  // モーダル外クリックで閉じる（キャプチャ段階で判定し、ページ側の伝播停止に影響されないようにする）
   window.addEventListener('click', function(e) {
     if (e.target === modal) {
       closeModal();
@@ -252,7 +252,7 @@ document.querySelectorAll('.concert-item .calendar-button, .modal-button.calenda
         !e.target.closest('.calendar-button')) {
       calendarOptionsMenu.style.display = 'none';
     }
-  });
+  }, true);
   
   // ESCキーでモーダルを閉じる
   document.addEventListener('keydown', function(e) {

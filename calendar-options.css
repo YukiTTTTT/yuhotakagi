@@ -12,6 +12,7 @@
   z-index: 9999;
   overflow: hidden;
   font-family: 'Noto Serif JP', serif;
+  text-align: left;
   animation: menuFadeIn 0.2s ease;
 }
 
