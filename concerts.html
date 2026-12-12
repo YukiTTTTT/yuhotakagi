@@ -866,9 +866,9 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!container) return;
   var items = Array.prototype.slice.call(container.querySelectorAll('.concert-item'));
   function itemDate(item) { return new Date(item.querySelector('.concert-date').textContent.trim()); }
-  var now = new Date();
+  var today = new Date(); today.setHours(0, 0, 0, 0);
   items.forEach(function (item) {
-    if (itemDate(item) < now) {
+    if (itemDate(item) < today) {
       item.classList.add('is-past');
       var badge = document.createElement('span');
       badge.className = 'ended-badge';
