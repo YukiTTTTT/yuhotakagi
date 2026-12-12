@@ -227,7 +227,7 @@ document.addEventListener('DOMContentLoaded', function() {
             upcomingButton.classList.add('active');
             
             // 今後の公演のフィルタリングを実行
-            const now = new Date();
+            const now = new Date(); now.setHours(0, 0, 0, 0);
             concertItems.forEach(item => {
                 const dateString = item.querySelector('.concert-date').textContent;
                 const concertDate = new Date(dateString);
@@ -248,7 +248,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 this.classList.add('active');
                 
                 const filter = this.getAttribute('data-filter');
-                const now = new Date();
+                const now = new Date(); now.setHours(0, 0, 0, 0);
                 
                 // コンサートアイテムをフィルタリング
                 concertItems.forEach(item => {
