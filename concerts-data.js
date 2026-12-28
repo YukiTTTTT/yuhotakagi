@@ -255,9 +255,9 @@ const CONCERTS = [
 {
   date: "2027/3/7",
   title: "テネラメンテフィルハーモニー管弦楽団\n第13回定期演奏会",
-  datetime: "2027/3/7(日) 昼公演",
+  datetime: "2027/3/7(日) 13:30開演",
   venue: "所沢市民文化センターミューズ アークホール",
-  lines: ["料金：未定"],
+  lines: ["料金：入場無料(自由席)",{ label: "チケット：", text: "LivePocket", href: "https://livepocket.jp/e/tenephil13" }],
   program: ["ボロディン：韃靼人の踊り", "ドヴォルザーク：チェロ協奏曲（ソリスト：髙木優帆）", "ラフマニノフ：交響的舞曲"],
   link: { url: "https://tenephil.jp/concert.html", text: "公式サイト" },
   image: "images/tenephil2026.jpg", imageTitle: "テネフィル2026", alt: "テネフィル2026"
